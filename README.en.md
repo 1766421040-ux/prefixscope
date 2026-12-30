@@ -2,6 +2,8 @@
 
 [简体中文](README.md) · **English** · [Five-request example](#how-more-sharing-can-cost-a-hit) · [Proofs](docs/method.md) · [Data sources](data/NOTICE.md)
 
+**[Test a cache upgrade (Chinese demo)](https://1766421040-ux.github.io/1766421040-ux/replay/prefixscope.html)** · [All projects](https://1766421040-ux.github.io/1766421040-ux/?lang=en#projects)
+
 **Would doubling the cache from 8,192 to 16,384 slots raise the fraction of reusable input tokens by five percentage points?** Keep only one prefix ID per 512 tokens in the 172,800 public requests of Qwen-Bailian Trace B, and the answer becomes unknowable from that log. A cache page spans 16 tokens. The log hides where two prefixes diverge inside each block.
 
 PrefixScope bounds the gain for each request. When the bounds straddle the target, it looks for fine-grained inputs that give opposite answers while reproducing a **byte-identical coarse trace**. Each row uses the same input at both capacities.
