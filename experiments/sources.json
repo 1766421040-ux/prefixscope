@@ -1,0 +1,50 @@
+{
+  "traceA": {
+    "url": "https://media.githubusercontent.com/media/alibaba-edu/qwen-bailian-usagetraces-anon/5f7439c51ec248a0c585f7d90a41a6f57773b912/qwen_traceA_blksz_16.jsonl",
+    "sha256": "07cedc9ed8aff301994ac68ed4aede8123b7603673575eeba9dd677de663db17",
+    "bytes": 56354493,
+    "filename": "qwen_traceA_blksz_16.jsonl",
+    "source": "qwen",
+    "block": 16
+  },
+  "traceB": {
+    "url": "https://media.githubusercontent.com/media/alibaba-edu/qwen-bailian-usagetraces-anon/5f7439c51ec248a0c585f7d90a41a6f57773b912/qwen_traceB_blksz_16.jsonl",
+    "sha256": "68e3f98e2d601d60d0abf4b89bc8a3654372abab7b1cde6373a13d0054379d59",
+    "bytes": 96209982,
+    "filename": "qwen_traceB_blksz_16.jsonl",
+    "source": "qwen",
+    "block": 16
+  },
+  "coder": {
+    "url": "https://media.githubusercontent.com/media/alibaba-edu/qwen-bailian-usagetraces-anon/5f7439c51ec248a0c585f7d90a41a6f57773b912/qwen_coder_blksz_16.jsonl",
+    "sha256": "3d74974cebb7bccb69b1ca6ea210a44d9a3033443c0271ed015327284dea1aff",
+    "bytes": 132054902,
+    "filename": "qwen_coder_blksz_16.jsonl",
+    "source": "qwen",
+    "block": 16
+  },
+  "thinking": {
+    "url": "https://media.githubusercontent.com/media/alibaba-edu/qwen-bailian-usagetraces-anon/5f7439c51ec248a0c585f7d90a41a6f57773b912/qwen_thinking_blksz_16.jsonl",
+    "sha256": "41ac36d9d1b54d084eeb6b05e9d142ba9d02f8bf79cfc9fff418d8ab7cdee906",
+    "bytes": 27901454,
+    "filename": "qwen_thinking_blksz_16.jsonl",
+    "source": "qwen",
+    "block": 16
+  },
+  "conversation": {
+    "url": "https://raw.githubusercontent.com/kvcache-ai/Mooncake/f26328fed4ca2c7284fc1ee956f2a520b527a183/FAST25-release/traces/conversation_trace.jsonl",
+    "sha256": "b8cbb061a85206d729d91cdc2981f43c9e0d99209dce588d3af5f7934408b9df",
+    "bytes": 3029533,
+    "filename": "conversation_trace.jsonl",
+    "source": "mooncake",
+    "block": 512
+  },
+  "toolagent": {
+    "url": "https://raw.githubusercontent.com/kvcache-ai/Mooncake/f26328fed4ca2c7284fc1ee956f2a520b527a183/FAST25-release/traces/toolagent_trace.jsonl",
+    "sha256": "48a2db1a13d3bc05e6330140c64f604ba366df20d3c9e128b5c35a01c1fa5f71",
+    "bytes": 4415857,
+    "filename": "toolagent_trace.jsonl",
+    "source": "mooncake",
+    "block": 512
+  }
+}

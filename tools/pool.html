@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PrefixScope · 共享更多，命中更少？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#132e37;background:#f5f7f7;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;--p:#006c69;--r:#ae4923;--b:#d7e0e1}main{max-width:1140px;margin:auto;padding:20px 30px 40px}button,select{font:inherit;color:inherit;border:1px solid var(--b);background:white;border-radius:7px;padding:6px 13px;cursor:pointer}button:hover,select:hover{border-color:var(--p)}button[aria-pressed=true]{background:#133b43;color:white;border-color:#133b43}button:disabled{opacity:.38;cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #e38229;outline-offset:3px}nav,.bar,.head,header,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}nav{border-bottom:1px solid var(--b);padding-bottom:12px}nav b{letter-spacing:.08em;color:var(--p)}nav em,small,.muted{font-size:13px;color:#48616b;font-style:normal}h1{font-size:clamp(24px,3.6vw,39px);margin:18px 0 4px;line-height:1.35;letter-spacing:-.025em}h2{font-size:18px;margin:0}p{margin:4px 0 12px}.mono,.tile strong{font-family:ui-monospace,"SF Mono",Menlo,monospace}.bar{margin:16px 0 10px}.bar label,.group,#steps{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.bar select{font-weight:bold}#steps button{min-width:39px}section{border:1px solid var(--b);border-radius:13px;padding:15px 20px;background:white;margin:9px 0}.tag{background:#e8eff0;font-size:13px;padding:3px 10px;border-radius:6px}.hit{color:var(--p)}.new{color:#974014}.row{display:grid;gap:6px;grid-template-columns:repeat(var(--c),minmax(0,1fr));margin:10px 0}.tile{display:flex;min-width:0;gap:3px;flex-direction:column;align-items:center;justify-content:center;line-height:1.5;border:1px solid #d8e1e1;background:#f3f6f7;border-radius:7px;padding:7px 1px}.tile strong{font-size:clamp(14px,2.05vw,22px)}.tile i{font-style:normal;font-size:12px}.tile.hit{background:#e0f6ef;border-color:#81cabe}.tile.new{background:#fff1da;border-color:#edc393}.tile.empty{border-style:dashed;background:white;color:#76868c}.tile[data-key=PSZ]{box-shadow:inset 0 -4px #5664c2}.tile.dup{box-shadow:inset 0 -4px #ca7752}.metric{font-size:17px;font-weight:680;font-variant-numeric:tabular-nums}.evict{color:var(--r);font-weight:650}.note{border-left:4px solid var(--p);padding:12px 19px;margin:14px 0;background:#e4f0ef;border-radius:0 8px 8px 0}.note b{display:block;font-size:17px}.note p{margin:4px 0}.legend{display:flex;gap:16px;flex-wrap:wrap;color:#46606a;font-size:13px}#totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.kpi{border:1px solid var(--b);border-radius:12px;background:white;padding:18px}.kpi strong{display:block;color:var(--p);font-size:clamp(22px,3.4vw,35px);font-variant-numeric:tabular-nums;line-height:1.3;margin:4px 0}.line{display:grid;grid-template-columns:140px minmax(40px,1fr) 90px;gap:16px;align-items:center;margin:14px 0}.axis{height:17px;background:#edf0f0;border-radius:2px}.fill{height:100%;background:#668995;border-radius:2px}.line strong{text-align:right;font-variant-numeric:tabular-nums}.line:last-child .fill{background:#008077}.track{height:24px;background:#e9eeee;position:relative;margin:20px 0 6px}.zone{position:absolute;height:100%;background:#88c9c1}.pin{position:absolute;width:3px;top:-7px;bottom:-7px;background:#27304c}footer{margin-top:20px;padding-top:14px;border-top:1px solid var(--b);color:#47616a;font-size:13px}details{margin:13px 0}summary{cursor:pointer;color:var(--p)}[hidden]{display:none!important}
+@media(max-width:670px){main{padding:14px 13px 24px}body{font-size:14px}section{padding:12px 11px}.bar{margin:11px 0 8px}button,select{padding:6px 9px}#steps{gap:3px}#steps button{min-width:32px}.row{gap:4px;grid-template-columns:repeat(3,minmax(0,1fr))}.tile{padding:4px 0}.tile i{font-size:11px}#totals{grid-template-columns:1fr}.kpi{padding:10px 14px}.line{grid-template-columns:100px minmax(25px,1fr) 68px;gap:6px;font-size:13px}.metric{font-size:15px}.note{padding:10px 12px}.legend{gap:7px}.tag{padding:2px 5px}nav b{font-size:13px}}
+@media(max-width:390px){#steps button{min-width:28px;padding:5px 7px}}
+</style>
+<main>
+<nav><div><b>PrefixScope</b>　<em>物理缓存对照</em></div><div class="group"><button id="demo" aria-pressed="true">五步反例</button><button id="stats" aria-pressed="false">公开日志</button></div></nav>
+<div id="scene">
+<h1>多共享一页，为什么反而少命中一次？</h1>
+<p>两组请求只有第一条的末页不同。每两页记一个完整前缀，粗日志看到的内容完全相同。先看第 4 步，找出哪组挤掉了 <b>PSZ</b>。</p>
+<div class="head"><span class="mono">PT<span style="color:#a14119">A/B</span> → PSZ → PTB → PTBX → PSZX</span><span class="tag">每个字母占 1 页</span></div>
+<div class="bar"><div class="group"><button id="prev" aria-label="上一步">←</button><div id="steps"></div><button id="next" aria-label="下一步">→</button></div>
+<div class="group"><label>槽位<select id="cap" aria-label="可用槽位"><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option><option>9</option></select></label><button id="reset">回到关键一步</button></div></div>
+<div class="legend"><span>按最近使用顺序排列，越靠后越早淘汰</span><b class="hit">青色为命中</b><b class="new">橙色为新占</b><span>灰色为留存</span></div>
+<div id="records" aria-live="polite"></div>
+<div id="reason" class="note"></div>
+<details><summary>两个次序如何共同决定结果？</summary><p>每次至少重算最后一个 token，所以最后一页即使完整也要新占槽。有多个同键副本时，查找先选插入索引较早的那个。占用新槽时，从最近最少使用的一端淘汰。命中会改变最近使用次序，保留插入次序。# 后的编号标识一次新分配，回收后的物理槽可以再用。</p><p>理想栈只保存不同的完整键。物理池可以有重复副本，因而不能直接把最晚分叉补全的物理命中当成上界。这里的保守下栈把每次末槽都视作私有，上栈只把不完整末页视作私有。两端都只允许读取到末槽之前。</p></details>
+</div>
+<div id="public" hidden>
+<h1>只限制末页读取，仍会高估多少？</h1>
+<p>对同一批公开请求，分别运行简化栈、自写物理队列与 vLLM 0.9.2 的缓存管理代码。四份细日志各回放两次，539,362 条逐请求物理命中记录均与自写队列一致。</p>
+<div class="bar"><div class="group"><label>日志<select id="source"><option value="traceB">Trace B</option><option value="thinking">Thinking</option><option value="traceA">Trace A</option><option value="coder">Coder</option></select></label><label>可用槽位<select id="capacity"><option value="8192">8,192</option><option value="16384">16,384</option></select></label></div><span class="muted" id="sample"></span></div>
+<div id="totals"></div><section><h2>命中的输入 token 比例</h2><div id="bars"></div><small>横轴从 0 到 100%，百分比均用全部输入作为分母。</small></section>
+<section><h2>若只保留每 512 个 token 的前缀身份</h2><div id="band" class="track"></div><div id="limits"></div></section>
+<div class="note" id="outcome"></div>
+</div>
+<footer><span>vLLM V1 0.9.2　·　单组全注意力　·　按顺序预填充后释放</span><span>CPU 元数据回放。未运行模型或测量延迟。</span></footer>
+</main>
+<script>
+const R=@@DATA@@,$=id=>document.getElementById(id),fmt=x=>x.toLocaleString("en-US");
+let step=4;
+function render(){
+const n=+$("cap").value, v=R.variants[n],a=v.a[step-1],b=v.b[step-1];
+$("records").innerHTML=[a,b].map((part,index)=>{
+const removed=part.removed.map(x=>x.key+" #"+x.id).join("、");
+const tiles=part.row.map(t=>`<div class="tile ${t.mode} ${part.row.filter(x=>x.key===t.key).length>1?"dup":""}" data-key="${t.key}"><strong>${t.key}</strong><i>#${t.id} · ${{hit:"命中",new:"新占",old:"留存"}[t.mode]}</i></div>`).join("")+"<div class='tile empty'>空</div>".repeat(n-part.row.length);
+return `<section><header><h2>${index?"首条 PTB":"首条 PTA"}　<span class="mono">${part.word}</span></h2><span class="metric">第 ${step} 步命中 ${part.hits} 页</span></header><div class="row" style="--c:${n}">${tiles}</div><div class="head"><span class="${removed?"evict":"muted"}">${removed?"淘汰 "+removed:"无淘汰"}</span><small>累计命中 ${part.total} 页</small></div></section>`}).join("");
+const x=v.a[4].total,y=v.b[4].total;
+const notes=["两条请求都从空池开始，末页分别是 PTA 和 PTB。","新请求 PSZ 命中 P。还需要的两个槽依次保存 PS 和 PSZ。","两组的 PTB 都只能读前两页。下方一组在写入末页后同时保留两份 PTB。","上方淘汰已用不到的 PTA。下方先命中较早插入的 PTB #3，另一份 PTB 仍在，PSZ 因此被淘汰。","上方还能复用 PSZ，下方只命中 P、PS。相同粗记录下，9/17 达到 50%，8/17 没有达到。"];
+const detail=n===6?notes[step-1]:(x===y?"两组总命中相同。把槽位数换回 6，观察两个副本怎样改变淘汰顺序。":"可用槽位数会改变旧副本能否留存。比较每一步的尾端和淘汰记录。");
+$("reason").innerHTML=`<b>${detail}</b><p>走完五步，首条为 PTA 的一组共命中 ${x}/17，首条为 PTB 的一组共命中 ${y}/17。粗日志给出的保守范围为 ${v.range[0]} 至 ${v.range[1]} 页。</p>`;
+[...$("steps").children].forEach((b,i)=>b.setAttribute("aria-pressed",i+1===step));
+$("prev").disabled=step===1;$("next").disabled=step===5;
+}
+for(let n=1;n<=5;n++){let b=document.createElement("button");b.textContent=n;b.setAttribute("aria-label","第 "+n+" 步");b.onclick=()=>{step=n;render()};$("steps").append(b)}
+$("prev").onclick=()=>{if(step>1)step--;render()};$("next").onclick=()=>{if(step<5)step++;render()};$("cap").onchange=render;$("reset").onclick=()=>{step=4;$("cap").value=6;render()};
+function study(){
+const r=R.stats[$("source").value+"-"+$("capacity").value],v=r.hit_tokens,pc=k=>100*v[k]/r.tokens,f=k=>pc(k).toFixed(3)+"%",d=r.comparison.reserve;
+$("sample").textContent=fmt(r.requests)+" 次请求，"+fmt(r.tokens)+" 个输入 token";
+$("totals").innerHTML=[["上游物理命中",f("physical"),fmt(v.physical)+" token"],["只限读取时的高估条数",fmt(d.over),"相差最大的一条多计 "+d.max_abs_pages+" 页"],["合计多算",fmt(v.reserve-v.physical),"单位为输入 token"]].map(x=>`<div class="kpi"><small>${x[0]}</small><strong>${x[1]}</strong><small>${x[2]}</small></div>`).join("");
+$("bars").innerHTML=[["ideal","主实验简化栈"],["reserve","只限末页读取"],["physical","物理池回放"]].map(([k,h])=>`<div class="line"><span>${h}</span><div class="axis"><div class="fill" style="width:${pc(k)}%"></div></div><strong>${f(k)}</strong></div>`).join("");
+$("band").innerHTML=`<div class="zone" style="left:${pc("lo512")}%;width:${pc("hi512")-pc("lo512")}%"></div><div class="pin" style="left:${pc("physical")}%"></div>`;
+$("limits").textContent="青色范围为 "+f("lo512")+" 至 "+f("hi512")+"，深色刻度为细记录回放值 "+f("physical")+"。";
+$("outcome").textContent="八个预设目标中有 "+r.decisions["512"].filter(x=>x==="open").length+" 个仍无法判断。细身份已知时可直接算物理队列。粗记录下，上下界只提供充分判断。";
+}
+function mode(show){$("scene").hidden=show;$("public").hidden=!show;$("demo").setAttribute("aria-pressed",!show);$("stats").setAttribute("aria-pressed",show);if(show)study()}
+$("demo").onclick=()=>mode(false);$("stats").onclick=()=>mode(true);$("source").onchange=study;$("capacity").onchange=study;render();
+</script></html>

@@ -1,0 +1,562 @@
+{
+  "adjacent_capacities": [
+    {
+      "capacity": 1,
+      "max_request_pages": 1,
+      "other_capacity": 2,
+      "reachable_states": 13,
+      "request_types": 3,
+      "transitions": 39
+    },
+    {
+      "capacity": 2,
+      "max_request_pages": 2,
+      "other_capacity": 3,
+      "reachable_states": 82,
+      "request_types": 9,
+      "transitions": 738
+    },
+    {
+      "capacity": 3,
+      "max_request_pages": 3,
+      "other_capacity": 4,
+      "reachable_states": 563,
+      "request_types": 21,
+      "transitions": 11823
+    },
+    {
+      "capacity": 4,
+      "max_request_pages": 3,
+      "other_capacity": 5,
+      "reachable_states": 3892,
+      "request_types": 21,
+      "transitions": 81732
+    }
+  ],
+  "alphabet": [
+    "A",
+    "B"
+  ],
+  "empty_slot": "",
+  "examples": {
+    "after_merging": {
+      "before_last": {
+        "high": [
+          "P",
+          "PT",
+          "PTB",
+          "PTBX",
+          "PS",
+          "PSZ"
+        ],
+        "low": [
+          "P",
+          "PT",
+          "PTB",
+          ".",
+          ".",
+          "PS"
+        ],
+        "physical_key_and_insertion_rank": [
+          [
+            "P",
+            0
+          ],
+          [
+            "PT",
+            0
+          ],
+          [
+            "PTB",
+            0
+          ],
+          [
+            "PTBX",
+            0
+          ],
+          [
+            "PTB",
+            1
+          ],
+          [
+            "PS",
+            0
+          ]
+        ]
+      },
+      "capacity": 6,
+      "hits_low_physical_high": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          3,
+          3
+        ],
+        [
+          2,
+          2,
+          3
+        ]
+      ],
+      "ideal_shallow_first": true,
+      "lookup": "first",
+      "requests": [
+        "PTB",
+        "PSZ",
+        "PTB",
+        "PTBX",
+        "PSZX"
+      ]
+    },
+    "before_merging": {
+      "before_last": {
+        "high": [
+          "P",
+          "PT",
+          "PTB",
+          "PTBX",
+          "PS",
+          "PSZ"
+        ],
+        "low": [
+          "P",
+          "PT",
+          "PTB",
+          ".",
+          ".",
+          "PS"
+        ],
+        "physical_key_and_insertion_rank": [
+          [
+            "P",
+            0
+          ],
+          [
+            "PT",
+            0
+          ],
+          [
+            "PTB",
+            0
+          ],
+          [
+            "PTBX",
+            0
+          ],
+          [
+            "PS",
+            0
+          ],
+          [
+            "PSZ",
+            0
+          ]
+        ]
+      },
+      "capacity": 6,
+      "hits_low_physical_high": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          3,
+          3
+        ],
+        [
+          2,
+          3,
+          3
+        ]
+      ],
+      "ideal_shallow_first": true,
+      "lookup": "first",
+      "requests": [
+        "PTA",
+        "PSZ",
+        "PTB",
+        "PTBX",
+        "PSZX"
+      ]
+    },
+    "both_strict": {
+      "before_last": {
+        "high": [
+          "A",
+          "AB",
+          ""
+        ],
+        "low": [
+          ".",
+          ".",
+          "."
+        ],
+        "physical_key_and_insertion_rank": [
+          [
+            "A",
+            2
+          ],
+          [
+            "A",
+            1
+          ],
+          [
+            "A",
+            0
+          ]
+        ]
+      },
+      "capacity": 3,
+      "hits_low_physical_high": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "ideal_shallow_first": true,
+      "lookup": "first",
+      "requests": [
+        "AB",
+        "A",
+        "A",
+        "A",
+        "AB."
+      ]
+    },
+    "strict_lower": {
+      "before_last": {
+        "high": [
+          "A",
+          ""
+        ],
+        "low": [
+          ".",
+          ""
+        ],
+        "physical_key_and_insertion_rank": [
+          [
+            "A",
+            0
+          ],
+          [
+            "",
+            0
+          ]
+        ]
+      },
+      "capacity": 2,
+      "hits_low_physical_high": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "ideal_shallow_first": true,
+      "lookup": "first",
+      "requests": [
+        "A",
+        "A."
+      ]
+    },
+    "strict_upper": {
+      "before_last": {
+        "high": [
+          "B",
+          "A"
+        ],
+        "low": [
+          ".",
+          "."
+        ],
+        "physical_key_and_insertion_rank": [
+          [
+            "B",
+            1
+          ],
+          [
+            "B",
+            0
+          ]
+        ]
+      },
+      "capacity": 2,
+      "hits_low_physical_high": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "ideal_shallow_first": true,
+      "lookup": "first",
+      "requests": [
+        "A",
+        "B",
+        "B",
+        "A."
+      ]
+    },
+    "wrong_duplicate_lookup": {
+      "before_last": {
+        "high": [
+          "A",
+          ".",
+          ".",
+          ".",
+          "B"
+        ],
+        "low": [
+          "A",
+          ".",
+          ".",
+          ".",
+          "B"
+        ],
+        "physical_key_and_insertion_rank": [
+          [
+            "A",
+            0
+          ],
+          [
+            ".",
+            0
+          ],
+          [
+            "A",
+            1
+          ],
+          [
+            ".",
+            0
+          ],
+          [
+            ".",
+            0
+          ]
+        ]
+      },
+      "capacity": 5,
+      "hits_low_physical_high": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "ideal_shallow_first": true,
+      "lookup": "lru",
+      "requests": [
+        "A",
+        "A",
+        "A",
+        "B.",
+        "A.",
+        "A.",
+        "A.",
+        "B."
+      ]
+    },
+    "wrong_stack_order": {
+      "before_last": {
+        "high": [
+          ".",
+          "."
+        ],
+        "low": [
+          ".",
+          "."
+        ],
+        "physical_key_and_insertion_rank": [
+          [
+            ".",
+            0
+          ],
+          [
+            "A",
+            0
+          ]
+        ]
+      },
+      "capacity": 2,
+      "hits_low_physical_high": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "ideal_shallow_first": false,
+      "lookup": "first",
+      "requests": [
+        "A.",
+        ".",
+        "A."
+      ]
+    }
+  },
+  "sandwich": [
+    {
+      "capacity": 1,
+      "max_request_pages": 1,
+      "min_requests": {
+        "both_strict": null,
+        "physical_strictly_above_lower": null,
+        "physical_strictly_below_upper": null
+      },
+      "reachable_states": 4,
+      "request_types": 3,
+      "transitions": 12
+    },
+    {
+      "capacity": 2,
+      "max_request_pages": 2,
+      "min_requests": {
+        "both_strict": null,
+        "physical_strictly_above_lower": 2,
+        "physical_strictly_below_upper": 4
+      },
+      "reachable_states": 37,
+      "request_types": 9,
+      "transitions": 333
+    },
+    {
+      "capacity": 3,
+      "max_request_pages": 3,
+      "min_requests": {
+        "both_strict": 5,
+        "physical_strictly_above_lower": 2,
+        "physical_strictly_below_upper": 4
+      },
+      "reachable_states": 404,
+      "request_types": 21,
+      "transitions": 8484
+    },
+    {
+      "capacity": 4,
+      "max_request_pages": 3,
+      "min_requests": {
+        "both_strict": 5,
+        "physical_strictly_above_lower": 2,
+        "physical_strictly_below_upper": 4
+      },
+      "reachable_states": 5133,
+      "request_types": 21,
+      "transitions": 107793
+    }
+  ],
+  "schema": "prefix-pool-check-v1",
+  "unmatchable_tail": "."
+}

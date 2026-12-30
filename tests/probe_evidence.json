@@ -1,0 +1,517 @@
+{
+  "exhaustive": [
+    {
+      "answers": 745,
+      "beyond_last_request": 95,
+      "duplicate_children": 130,
+      "fine_trees": 285,
+      "g": 2,
+      "guaranteed_improvement": 120,
+      "interior_probes": 366,
+      "length_vectors": 81,
+      "max_pages": 8,
+      "mixed_long_short": 0,
+      "n": 2,
+      "observations": 165,
+      "parents_with_two_possible_changes": 0,
+      "positive_width": 470,
+      "probe_settings": 625
+    },
+    {
+      "answers": 807,
+      "beyond_last_request": 102,
+      "duplicate_children": 108,
+      "fine_trees": 285,
+      "g": 3,
+      "guaranteed_improvement": 159,
+      "interior_probes": 299,
+      "length_vectors": 81,
+      "max_pages": 8,
+      "mixed_long_short": 24,
+      "n": 2,
+      "observations": 126,
+      "parents_with_two_possible_changes": 0,
+      "positive_width": 492,
+      "probe_settings": 648
+    },
+    {
+      "answers": 853,
+      "beyond_last_request": 171,
+      "duplicate_children": 81,
+      "fine_trees": 285,
+      "g": 4,
+      "guaranteed_improvement": 178,
+      "interior_probes": 197,
+      "length_vectors": 81,
+      "max_pages": 8,
+      "mixed_long_short": 52,
+      "n": 2,
+      "observations": 107,
+      "parents_with_two_possible_changes": 0,
+      "positive_width": 519,
+      "probe_settings": 675
+    },
+    {
+      "answers": 864,
+      "beyond_last_request": 190,
+      "duplicate_children": 64,
+      "fine_trees": 285,
+      "g": 5,
+      "guaranteed_improvement": 188,
+      "interior_probes": 128,
+      "length_vectors": 81,
+      "max_pages": 8,
+      "mixed_long_short": 76,
+      "n": 2,
+      "observations": 97,
+      "parents_with_two_possible_changes": 0,
+      "positive_width": 520,
+      "probe_settings": 676
+    },
+    {
+      "answers": 7292,
+      "beyond_last_request": 916,
+      "duplicate_children": 1490,
+      "fine_trees": 4354,
+      "g": 2,
+      "guaranteed_improvement": 1692,
+      "interior_probes": 2431,
+      "length_vectors": 343,
+      "max_pages": 6,
+      "mixed_long_short": 0,
+      "n": 3,
+      "observations": 1390,
+      "parents_with_two_possible_changes": 0,
+      "positive_width": 4408,
+      "probe_settings": 4736
+    },
+    {
+      "answers": 6460,
+      "beyond_last_request": 969,
+      "duplicate_children": 936,
+      "fine_trees": 4354,
+      "g": 3,
+      "guaranteed_improvement": 1534,
+      "interior_probes": 1284,
+      "length_vectors": 343,
+      "max_pages": 6,
+      "mixed_long_short": 288,
+      "n": 3,
+      "observations": 777,
+      "parents_with_two_possible_changes": 0,
+      "positive_width": 3546,
+      "probe_settings": 3798
+    },
+    {
+      "answers": 5748,
+      "beyond_last_request": 840,
+      "duplicate_children": 648,
+      "fine_trees": 4354,
+      "g": 4,
+      "guaranteed_improvement": 1344,
+      "interior_probes": 681,
+      "length_vectors": 343,
+      "max_pages": 6,
+      "mixed_long_short": 447,
+      "n": 3,
+      "observations": 559,
+      "parents_with_two_possible_changes": 0,
+      "positive_width": 2946,
+      "probe_settings": 3162
+    },
+    {
+      "answers": 21411,
+      "beyond_last_request": 2620,
+      "duplicate_children": 3168,
+      "fine_trees": 18443,
+      "g": 2,
+      "guaranteed_improvement": 4383,
+      "interior_probes": 3165,
+      "length_vectors": 625,
+      "max_pages": 4,
+      "mixed_long_short": 0,
+      "n": 4,
+      "observations": 3316,
+      "parents_with_two_possible_changes": 48,
+      "positive_width": 8806,
+      "probe_settings": 9100
+    },
+    {
+      "answers": 16105,
+      "beyond_last_request": 1676,
+      "duplicate_children": 1648,
+      "fine_trees": 18443,
+      "g": 3,
+      "guaranteed_improvement": 2783,
+      "interior_probes": 1077,
+      "length_vectors": 625,
+      "max_pages": 4,
+      "mixed_long_short": 602,
+      "n": 4,
+      "observations": 1449,
+      "parents_with_two_possible_changes": 3,
+      "positive_width": 5428,
+      "probe_settings": 5634
+    },
+    {
+      "answers": 62654,
+      "beyond_last_request": 643,
+      "duplicate_children": 5472,
+      "fine_trees": 66805,
+      "g": 2,
+      "guaranteed_improvement": 8394,
+      "interior_probes": 5822,
+      "length_vectors": 1024,
+      "max_pages": 3,
+      "mixed_long_short": 0,
+      "n": 5,
+      "observations": 6496,
+      "parents_with_two_possible_changes": 100,
+      "positive_width": 12732,
+      "probe_settings": 12960
+    },
+    {
+      "answers": 40199,
+      "beyond_last_request": 3377,
+      "duplicate_children": 1782,
+      "fine_trees": 66805,
+      "g": 3,
+      "guaranteed_improvement": 3465,
+      "interior_probes": 0,
+      "length_vectors": 1024,
+      "max_pages": 3,
+      "mixed_long_short": 1210,
+      "n": 5,
+      "observations": 1915,
+      "parents_with_two_possible_changes": 0,
+      "positive_width": 7028,
+      "probe_settings": 7174
+    }
+  ],
+  "finite_example": {
+    "capacity_1": {
+      "alternatives": 5,
+      "before": [
+        0,
+        1
+      ],
+      "best": [
+        1
+      ],
+      "shrink_by_k": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "unlimited": {
+      "alternatives": 5,
+      "before": [
+        0,
+        4
+      ],
+      "best": [
+        2,
+        3
+      ],
+      "shrink_by_k": [
+        1,
+        2,
+        2,
+        1
+      ]
+    }
+  },
+  "multiparent": {
+    "answers_q7": [
+      {
+        "classes": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "count": 20,
+        "hits": [
+          10,
+          16
+        ]
+      },
+      {
+        "classes": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "count": 10,
+        "hits": [
+          12,
+          17
+        ]
+      },
+      {
+        "classes": [
+          [
+            1,
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "count": 20,
+        "hits": [
+          12,
+          18
+        ]
+      },
+      {
+        "classes": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "count": 10,
+        "hits": [
+          14,
+          19
+        ]
+      }
+    ],
+    "before": [
+      10,
+      19
+    ],
+    "fine_trees": 60,
+    "g": 5,
+    "lengths": [
+      10,
+      8,
+      7,
+      9
+    ],
+    "observed_classes": [
+      [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      [
+        [
+          1
+        ]
+      ]
+    ],
+    "shrink_by_depth": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        7,
+        3
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        9,
+        0
+      ]
+    ]
+  },
+  "scope": "cold, serial, infinite total reusable fine pages, fixed arrival lengths",
+  "selected": [
+    {
+      "answers": 2278,
+      "beyond_last_request": 169,
+      "duplicate_children": 336,
+      "fine_trees": 3042,
+      "g": 2,
+      "guaranteed_improvement": 419,
+      "interior_probes": 289,
+      "length_vectors": 3,
+      "mixed_long_short": 0,
+      "observations": 229,
+      "parents_with_two_possible_changes": 46,
+      "positive_width": 687,
+      "probe_settings": 687,
+      "vectors": [
+        [
+          4,
+          5,
+          4,
+          5
+        ],
+        [
+          3,
+          3,
+          4,
+          4,
+          2
+        ],
+        [
+          4,
+          3,
+          4,
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "answers": 1544,
+      "beyond_last_request": 190,
+      "duplicate_children": 284,
+      "fine_trees": 3488,
+      "g": 3,
+      "guaranteed_improvement": 307,
+      "interior_probes": 190,
+      "length_vectors": 3,
+      "mixed_long_short": 10,
+      "observations": 95,
+      "parents_with_two_possible_changes": 15,
+      "positive_width": 564,
+      "probe_settings": 570,
+      "vectors": [
+        [
+          5,
+          6,
+          5,
+          6
+        ],
+        [
+          6,
+          6,
+          6,
+          6
+        ],
+        [
+          6,
+          4,
+          5,
+          5,
+          2
+        ]
+      ]
+    },
+    {
+      "answers": 951,
+      "beyond_last_request": 120,
+      "duplicate_children": 144,
+      "fine_trees": 2676,
+      "g": 4,
+      "guaranteed_improvement": 211,
+      "interior_probes": 120,
+      "length_vectors": 2,
+      "mixed_long_short": 13,
+      "observations": 40,
+      "parents_with_two_possible_changes": 15,
+      "positive_width": 360,
+      "probe_settings": 360,
+      "vectors": [
+        [
+          7,
+          8,
+          7,
+          8
+        ],
+        [
+          6,
+          7,
+          8,
+          8
+        ]
+      ]
+    },
+    {
+      "answers": 1128,
+      "beyond_last_request": 140,
+      "duplicate_children": 152,
+      "fine_trees": 4664,
+      "g": 5,
+      "guaranteed_improvement": 244,
+      "interior_probes": 140,
+      "length_vectors": 2,
+      "mixed_long_short": 21,
+      "observations": 35,
+      "parents_with_two_possible_changes": 18,
+      "positive_width": 420,
+      "probe_settings": 420,
+      "vectors": [
+        [
+          10,
+          8,
+          7,
+          9
+        ],
+        [
+          10,
+          10,
+          9,
+          9
+        ]
+      ]
+    }
+  ],
+  "totals": {
+    "answers": 169039,
+    "beyond_last_request": 12218,
+    "duplicate_children": 16443,
+    "fine_trees": 198568,
+    "guaranteed_improvement": 25421,
+    "interior_probes": 16189,
+    "length_vectors": 4661,
+    "mixed_long_short": 2743,
+    "observations": 16796,
+    "parents_with_two_possible_changes": 245,
+    "positive_width": 48926,
+    "probe_settings": 51225
+  }
+}

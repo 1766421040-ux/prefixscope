@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prefixscope"
+version = "1.0.0"
+description = "Bound the all-capacity prefix LRU curve when the log is coarser than the serving engine."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+prefixscope = "prefixscope.__main__:main"
+
+[tool.setuptools]
+packages = ["prefixscope"]

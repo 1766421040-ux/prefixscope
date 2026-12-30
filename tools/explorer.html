@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>PrefixScope · 前缀缓存容量审计</title>
+<style>
+@media(max-width:670px){.tbl::before{content:"左右滑动查看完整表格";display:block;font-size:12px;color:#587072;position:sticky;left:0}}
+:root {--bg:#f5f6f2;--white:#fff;--ink:#172f33;--sub:#50686b;--line:#d7e0dc;--pale:#f4f9f7;--teal:#006d66;--mint:#d6f0e7;--orange:#aa490c;--peach:#fff0da;--blue:#3f4d9b;--bad:#9e3345;--dark:#112f33}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,41px);letter-spacing:-.04em;line-height:1.25;margin:16px 0 12px}h2{font-size:21px;line-height:1.35;letter-spacing:-.025em}h3{font-size:16px}b,strong{font-weight:650}a{color:var(--teal);text-underline-offset:4px}a:hover,button:hover{filter:brightness(.9)}button,select,input{font:inherit;color:inherit;accent-color:var(--teal)}select,button{cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f99d41;outline-offset:3px}input[type=range]{width:100%;min-height:28px;display:block;margin:1px 0}.wrap{max-width:1232px;margin:auto;padding:0 clamp(14px,3.6vw,52px) 36px}header{padding:24px 0 20px}.brand,.flex,.subhead,label.inline,.head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.brand,.head,.subhead{justify-content:space-between}.brand{padding-bottom:14px;border-bottom:1px solid var(--line)}.word{font-size:19px;font-weight:750;letter-spacing:-.5px}.tag{font:600 11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:1.2px;color:var(--teal);text-transform:uppercase}.intro{max-width:780px;font-size:16px;color:var(--sub)}.muted,small,.axis{color:var(--sub);font-size:13px}.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:2px 0 18px}.tabs button,.ghost,.group button{border-radius:7px;border:1px solid var(--line);background:white;padding:7px 15px;font-weight:600}.tabs button[aria-pressed=true],.group button[aria-pressed=true]{background:var(--dark);color:white;border-color:var(--dark)}.ghost{color:var(--teal);font-size:13px}.group{display:flex;gap:7px;flex-wrap:wrap}.group button{font-size:14px;padding:6px 12px}.panel,.hero,.band{border:1px solid var(--line);background:white;border-radius:14px;min-width:0;padding:22px}.stack{display:grid;gap:15px;min-width:0}.selectors{display:grid;grid-template-columns:1.5fr .9fr 1.35fr 1.1fr;gap:22px;align-items:start;padding:19px 22px}.selectors label,.select{font-size:13px;font-weight:600;color:var(--sub)}label>small{font-weight:400}select{background:white;border:1px solid #b4c7c5;padding:8px 10px;width:100%;border-radius:6px;margin-top:6px;color:var(--ink);font-size:15px;height:44px}select:disabled{color:var(--sub);opacity:1;background:#f2f5f4;cursor:default}output{font-size:17px;font-weight:700;color:var(--teal)}.grid{display:grid;grid-template-columns:1.85fr 1fr;gap:15px;align-items:stretch;min-width:0}.equal{grid-template-columns:1fr 1fr}.grid>*{min-width:0}.hero{background:var(--dark);color:#fff;border-color:var(--dark);display:flex;flex-direction:column;gap:14px}.hero .tag,.hero small,.hero .muted{color:#b6d9d4}.hero h2{font-size:24px}.hero p{font-size:14px;color:#d4e3e1}.big{font-size:clamp(26px,2.9vw,38px);font-weight:660;line-height:1.3;letter-spacing:-.04em;white-space:normal}.hero .big{color:#99f1cf}.hero[data-status=unknown] .big{color:#ffd398}.hero[data-status=no] .big{color:#bacafc}.pill{display:inline-flex;border-radius:5px;padding:2px 8px;font-weight:600;font-size:13px;background:var(--mint);color:var(--teal)}.pill.unknown{background:var(--peach);color:var(--orange)}.pill.no{background:#e9ebfc;color:var(--blue)}.hr{border-top:1px solid #426064;padding-top:12px}.legend{display:flex;gap:7px 17px;flex-wrap:wrap;margin:6px 0;color:var(--sub);font-size:13px}.key:before{display:inline-block;vertical-align:middle;content:"";height:3px;width:17px;margin-right:6px;background:currentColor}.key.zone{color:var(--teal)}.key.zone:before{height:10px;background:#b3e1d6;border-top:1.5px solid var(--teal);border-bottom:1.5px solid var(--teal)}.key.goal{color:var(--orange)}.key.mid{color:#8569ae}.key.truth{color:#1c3840}.plot{width:100%;min-width:0;display:block;overflow:visible}svg text{font-family:inherit;fill:var(--sub)}.panel .subhead+p,.panel h2+p,.panel h3+p{margin-top:8px}.metricrow{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap}.metric{flex:1;min-width:min(100%,130px);padding:13px 16px;background:var(--pale);border-radius:9px}.metric b{font-size:23px;display:block}.metric small{display:block}.tbl{overflow:auto;margin:12px 0 6px;max-width:100%}table{border-collapse:collapse;text-align:right;white-space:nowrap;width:100%;font-size:14px}td,th{padding:9px 10px;border-bottom:1px solid var(--line);font-weight:450}td:first-child,th:first-child{text-align:left;padding-left:4px}th{font-weight:600;color:var(--sub);font-size:13px}tr.pick td{background:#eef7f3;font-weight:650;color:#005e59}.quiet{border:0;background:none;padding:0 3px;color:var(--teal);font-weight:650;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px}.notebar{border-left:3px solid var(--orange);padding:10px 16px;background:#fffaef;color:#71421e;border-radius:0 6px 6px 0}.body{color:var(--sub);font-size:14px}.red{color:var(--bad)}.green{color:var(--teal)}.air{margin-top:14px}.apart{margin-top:24px}.code,code,pre{font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;white-space:pre-wrap}pre{margin:10px 0 0;padding:15px 18px;background:#edf3ef;border-radius:8px}.dot{border-radius:4px;border:1px solid #b6d7ce;background:#e2f6ed;color:var(--teal);padding:3px 7px;font-weight:700;font-family:ui-monospace,monospace}details{padding:13px 0;border-bottom:1px solid var(--line)}summary{font-weight:650;cursor:pointer}details p{margin-top:9px;color:var(--sub);font-size:14px}.numbers{border-left:1px solid var(--line);padding:0 18px;flex:1;min-width:138px}.numbers:first-child{padding-left:0;border:0}.numbers b{display:block;font-size:27px}.rule{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}.rule p{margin-bottom:7px}.panel h2+.muted{margin-top:6px}.gutter{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}.note{text-wrap:pretty}.report-wide{max-width:800px}footer{overflow-wrap:anywhere}button.chosen{border-color:var(--teal);color:var(--teal);background:#e8f6f0}[hidden]{display:none!important}
+@media(max-width:965px){.grid{grid-template-columns:1fr}.selectors{grid-template-columns:1.2fr 1fr}.big{font-size:32px}.hero{gap:10px}.hero .hr{display:flex;gap:18px;flex-wrap:wrap}.hero .hr .subhead{gap:8px}}
+@media(max-width:570px){body{font-size:14px}.wrap{padding:0 12px 22px}header{padding:16px 2px}.brand{gap:8px}.intro{font-size:14px}.tabs{gap:6px}.tabs button{flex:1 0 auto;padding:7px 10px;font-size:13px}.selectors{grid-template-columns:1fr 1fr;gap:12px}.selectors label{font-size:12px}.selectors label:first-child{grid-column:span 2}.selectors label:nth-child(2){grid-column:span 2}.panel,.hero{padding:16px}.legend{font-size:12px}.subhead{gap:8px}h2{font-size:19px}.big{font-size:28px}output{font-size:15px}.numbers{padding:0;width:43%;min-width:95px;border:0}.numbers b{font-size:22px}td,th{padding:8px;font-size:13px}.tag{font-size:10px}.word{font-size:18px}.metric{padding:10px 12px}.metric b{font-size:21px}.grid,.stack{gap:12px}.ghost{padding:6px 9px}.panel .tbl{margin-right:-8px}.subhead button.ghost{margin-left:0}}
+@media print{body{background:white}.tabs,.ghost,input{display:none}section,.panel,.hero{break-inside:avoid}.wrap{padding:10px}.hero{background:white;color:var(--ink)}.hero *{color:var(--ink)!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+ <div class="brand"><div class="flex word"><svg viewBox="0 0 35 30" width="36" height="30" aria-hidden="true"><path d="M3 14h10c7 0 6-10 13-10h6M3 14h29M13 14c7 0 6 11 13 11h6" fill="none" stroke="#00786b" stroke-width="3.6" stroke-linecap="round"/><circle cx="14" cy="14" r="4.3" fill="#de7c33"/></svg>PrefixScope</div><span class="tag">01 / KV CACHE · 16 TOKEN PAGES</span></div>
+ <h1>只凭这份日志，缓存够用吗？</h1>
+ <p class="intro">同一条请求，在日志里每 512 个 token 才有一个标记，在引擎里每 16 个就能复用。改变记录粒度，看看哪些容量判断仍有把握。</p>
+</header>
+<nav class="tabs" aria-label="验证视角">
+ <button data-tab="audit" aria-pressed="true">容量判断</button><button data-tab="extra" aria-pressed="false">多记一个标记</button><button data-tab="toy" aria-pressed="false">扩容反例</button><button data-tab="study" aria-pressed="false">核对实验</button>
+</nav>
+<div class="stack">
+<div id="choices" class="selectors panel">
+ <label>公开日志<select id="source" aria-label="公开日志">
+ <optgroup label="Qwen-Bailian · 可核对">
+ <option value="traceB">Trace B · API</option><option value="thinking">Thinking</option><option value="traceA">Trace A · 对话</option><option value="coder">Coder</option></optgroup>
+ <optgroup label="Mooncake · 细页未知"><option value="toolagent">ToolAgent</option><option value="conversation">Conversation</option></optgroup></select></label>
+ <label id="sizeChoice">日志块长 · token<select id="block" aria-label="日志块长"><option>512</option><option>256</option><option>128</option><option>64</option><option>32</option><option>16</option></select></label>
+ <label id="capChoice"><span class="subhead">保留页数 <output id="capText" for="cap"></output></span><input id="cap" type="range" min="0" value="28" step="1" aria-label="保留页数"><small id="capNote"></small></label>
+ <label id="goalChoice"><span class="subhead">命中目标 <output id="goalText" for="goal"></output></span><input id="goal" type="range" min="1" max="100" step="1" value="40" aria-label="命中目标"><small>分母为全部输入 token</small></label>
+ <div id="addinfo" hidden class="body" style="grid-column:span 1">固定从每 512 token 一条记录出发</div>
+</div>
+<section id="audit" class="stack">
+<div class="grid">
+ <article class="panel">
+  <div class="subhead"><h2>可复用的输入占比</h2><button class="ghost" id="reset">恢复示例</button></div>
+  <p id="meta" class="muted"></p>
+  <div id="legend" class="legend"></div>
+  <svg class="plot" id="chart" role="img" aria-label="按容量比较上下界与参考曲线"></svg>
+  <div class="subhead"><span class="muted">横轴按倍数排列，1K 为 1,024 页。连线只引导读图。</span><label class="inline" id="showrow"><input type="checkbox" id="truth" checked>显示细日志参考</label><label class="inline" id="tierow" hidden><input type="checkbox" id="tie">反转同一时刻的顺序</label></div>
+ </article>
+ <article class="hero" id="decision" aria-live="polite"></article>
+</div>
+<div class="panel stack" id="compare"></div>
+<div class="panel" id="margin"></div>
+</section>
+<section id="extra" class="stack" hidden></section>
+<section id="toy" class="stack" hidden>
+ <div class="grid equal">
+  <div class="hero"><span class="tag">A · B · C / 3 条请求</span><h2>两种极端情况都没收益，为什么还要考虑扩容？</h2><p>每个粗块有两页。三条请求各占一块，日志中三块都不同。两位数字代表细页的分支标记，只有从根开始的整段前缀都相同才命中。</p><div class="hr"><p>把保留容量从 2 页扩到 3 页。切换三种与日志相容的细路径，逐步检查缓存。</p></div></div>
+  <div class="panel"><div class="subhead"><h2>三种相容的细路径</h2></div><div id="cases" class="tbl"></div><p class="muted">命中数以细页计。点击上表可切换到对应的轨迹。</p></div>
+ </div>
+ <div class="panel"><div class="subhead"><h2 id="toyTitle"></h2><div class="group" id="toyCaps"><button data-cap="2" aria-pressed="false">保留 2 页</button><button data-cap="3" aria-pressed="true">保留 3 页</button></div></div>
+ <div id="steps" class="tbl"></div><p id="story" class="notebar"></p></div>
+ <div class="panel"><h2>能安全承诺的增量</h2><p class="body">令 Lᵢ(c)、Uᵢ(c) 为同一请求在容量 c 的两端命中页数。对固定的真实路径，新增命中只能排在第 a+1 到第 b 位，故可以先逐请求计算下式，再求和。</p><pre>max(0, Lᵢ(b) − Uᵢ(a)) ≤ 新增命中页数 ≤ min(b − a, Uᵢ(b) − Lᵢ(a))</pre><p class="body air">外界未必能取到。A、B、A 各占两页，从 1 页扩至 3 页，不论 A、B 是否共享首页，真实总增量都是 1 页，上式给出的区间却是 0 至 3 页。</p></div>
+</section>
+<section id="study" class="stack" hidden></section>
+</div>
+<footer class="rule muted">
+<p>串行冷启动，只缓存已填满的提示词页。整条路径先查后写，较新的请求在前，同一请求浅页在前。忽略未满粗块的标记，保留原长。区间只使用保留的身份等式，无概率含义。</p>
+<p>日志来自 <a href="https://github.com/alibaba-edu/qwen-bailian-usagetraces-anon/tree/5f7439c51ec248a0c585f7d90a41a6f57773b912" target="_blank" rel="noopener">Alibaba Qwen-Bailian</a> 与 <a href="https://github.com/kvcache-ai/Mooncake/tree/f26328fed4ca2c7284fc1ee956f2a520b527a183/FAST25-release" target="_blank" rel="noopener">Mooncake FAST’25</a>。本页离线计算，不测时延、吞吐或真实显存。外部原件链接需要联网。</p>
+</footer>
+</main>
+<script type="application/json" id="dataset">__JSON_DATA__</script>
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+const DATA=JSON.parse($("dataset").textContent);
+const {series:S,results:R,extra:E,summary:Y}=DATA;
+const rows=Object.fromEntries(R.rows.map(row=>[row.key,row]));
+const names={traceB:"Trace B",traceA:"Trace A",coder:"Coder",thinking:"Thinking",toolagent:"ToolAgent",conversation:"Conversation"};
+const levels=[512,256,128,64,32,16], capacities=S.capacities;
+const fmt=n=>n.toLocaleString("en-US"), pct=(v,n)=> (100*v/n).toFixed(2)+"%";
+const answer=(lo,hi,n,t)=>100*lo>=t*n?"yes":100*hi<t*n?"no":"unknown";
+const msg={yes:"保证达标",no:"确定不达标",unknown:"现有日志无法判定"};
+const badge=s=>`<span class="pill ${s}">${msg[s]}</span>`;
+const num=(v,label)=>`<div class="metric"><small>${label}</small><b>${v}</b></div>`;
+const sortKey=(name,b)=>name+"-"+(b===16?32:b);
+const cols=(item,idx,b)=>Object.fromEntries(Object.entries(item).map(([m,x])=>[m,(b===16?item.native:x).sample[idx]]));
+const showPages=n=>n===null?"无可达容量":fmt(n)+" 页";
+const nativeName=name=>Boolean(E.measurements[name]);
+const btn=(t,label)=>`<button class="quiet" data-size="${t}">${label}</button>`;
+let active="audit", selected=2, toyCapacity=3;
+function setTab(tab){
+ active=tab;
+ for(const b of document.querySelectorAll("[data-tab]")){
+  b.setAttribute("aria-pressed",String(b.dataset.tab===tab));$(b.dataset.tab).hidden=b.dataset.tab!==tab;
+ }
+ $("choices").hidden=!["audit","extra"].includes(tab);
+ for(const id of ["capChoice","goalChoice","sizeChoice"]) $(id).hidden=tab!=="audit";
+ $("addinfo").hidden=tab!=="extra";
+ $("choices").style.gridTemplateColumns=tab==="extra"?"repeat(auto-fit,minmax(min(100%,225px),1fr))":"";
+ render();
+}
+function render(){
+ const name=$("source").value, has=nativeName(name);
+ $("block").disabled=!has;
+ $("tierow").hidden=has; $("showrow").hidden=!has;
+ if(!has)$("block").value=512;
+ if(active==="toy"){toy();return}
+ if(active==="study"){study();return}
+ if(active==="extra"){extra(name);return}
+ const b=+$("block").value, idx=+$("cap").value,c=capacities[idx], t=+$("goal").value;
+ const id=name+(!has && $("tie").checked?"-reverse":"");
+ const key=sortKey(id,b), row=rows[key], n=row.tokens, curves=S.by_key[key];
+ const display=has&&($("truth").checked||b===16);
+ const hit=cols(curves,idx,b);
+ const status=answer(hit.low,hit.high,n,t);
+ const lo=b===16?curves.native:curves.low,hi=b===16?curves.native:curves.high;
+ $("capText").textContent=fmt(c);
+ $("goalText").textContent=t+"%";
+ $("capNote").textContent=fmt(c*16)+" 个 token 的页位";
+ $("cap").setAttribute("aria-valuetext",fmt(c)+" 页");
+ $("goal").setAttribute("aria-valuetext",t+"%");
+ $("meta").textContent=fmt(row.requests)+" 条请求 · "+fmt(n)+" 个输入 token · "+(has?b===16?"原生记录":"用 16 token 记录模拟粗化":"原生粗日志，细页未知");
+ $("legend").innerHTML=(b===16?"":'<span class="key zone">相容范围</span><span class="key mid">固定半共享</span>')+(display?'<span class="key truth">16 token 参考</span>':'')+'<span class="key goal">目标</span>';
+ draw(curves,n,b,t,idx,display);
+ const reason={yes:"即使不同粗块从第一页就分开，也能满足目标。",no:"即使不同粗块尽可能迟地分开，命中量仍不足。",unknown:"同一份粗日志允许两种细路径，一种达标，另一种不达标。需要更细的记录。"};
+ const one=showPages(hi.first[t-1]), all=showPages(lo.first[t-1]);
+ const range=hit.low===hit.high?pct(hit.low,n):pct(hit.low,n)+" – "+pct(hit.high,n);
+ $("decision").dataset.status=status;
+ $("decision").innerHTML=`<div class="subhead"><span class="tag">容量 ${fmt(c)} 页</span>${badge(status)}</div>
+ <div><small>命中占全部输入</small><div class="big" id="band">${range}</div></div>
+ <p>${b===16?"当前粒度与引擎一致，可直接核算命中。":reason[status]}</p>
+ <div class="hr"><div class="subhead"><small>可能达到 ${t}% 的最小容量</small><b>${one}</b></div>
+ <div class="subhead"><small>保证达到 ${t}% 的最小容量</small><b>${all}</b></div>
+ ${display?`<div class="subhead"><small>细日志实际所需</small><b>${showPages(curves.native.first[t-1])}</b></div>`:""}</div>
+ <p class="muted">容量为正整数页。结果按整数命中数判断，显示的小数经过四舍五入。</p>`;
+ if(has){
+  const alt=levels.map(l=>{const rec=S.by_key[sortKey(name,l)],v=cols(rec,idx,l);
+   return {b:l,s:answer(v.low,v.high,n,t),v};});
+  const first=alt.find(e=>e.s!=="unknown").b;
+  let reference="";
+  if(display){
+   const isActual=100*hit.native>=t*n, isMid=100*hit.mid>=t*n;
+   reference=`<div class="notebar">细日志回放命中 <b id="nativeValue">${pct(hit.native,n)}</b>，${isActual?"达到":"未达到"}目标。${b===16?"此处直接使用完整的细页身份。":`固定半共享给出 <b>${pct(hit.mid,n)}</b>，${isMid===isActual?"这一次判断相同。":isMid?"会把未达标误判为达标。":"会把达标误判为未达标。"}`}</div>`;
+  }
+  $("compare").innerHTML=`<div><h2>这次决策需要多细的日志？</h2><p class="body">比较同一份日志的六档观测。能直接判定的最粗一档是 <b id="coarsest">${first} token</b>。点任一块长切换上方视图。</p></div>
+   ${reference}<div class="tbl" style="margin:0"><table><thead><tr><th>块长</th><th>下界</th><th>上界</th><th>固定半共享</th><th>删掉短尾</th><th>结论</th></tr></thead><tbody>${alt.map(e=>`<tr class="${e.b===b?'pick':''}"><td>${btn(e.b,e.b+" token")}</td><td>${pct(e.v.low,n)}</td><td>${pct(e.v.high,n)}</td><td>${e.b===16?"—":pct(e.v.mid,n)}</td><td>${e.b===16?"—":pct(e.v.drop,n)}</td><td>${badge(e.s)}</td></tr>`).join("")}</tbody></table></div>
+   <p class="muted">固定半共享让同一父节点下的不同粗块先共用一半细页。删尾法从第一处不同就分开，还会漏记短尾占用的页。两者都是对照。16 档为公开记录的原生粒度。</p>`;
+ }else{
+  const pair=["-512","-reverse-512"].map((k,i)=>{let v=cols(S.by_key[name+k],idx,512);return `<tr class="${Number($("tie").checked)===i?'pick':''}"><td>${i?"同时刻反序":"同时刻按文件顺序"}</td><td>${pct(v.low,n)}</td><td>${pct(v.high,n)}</td><td>${badge(answer(v.low,v.high,n,t))}</td></tr>`});
+  $("compare").innerHTML=`<div><h2>同一时刻谁先到？</h2><p class="body">Mooncake 只公开粗粒度标记，无法核对 16 token 真值。两种顺序各从空缓存开始，顺序敏感性不等于所有排列的最坏情形。</p></div><div class="tbl"><table><thead><tr><th>顺序</th><th>下界</th><th>上界</th><th>结论</th></tr></thead><tbody>${pair.join("")}</tbody></table></div>`;
+ }
+ const grow=row.gain_outer_tokens, growth=b===16?pct(row.gain_native_tokens,n):pct(grow[0],n)+" – "+pct(grow[1],n);
+ $("margin").innerHTML=`<div class="subhead"><h2>扩容能多命中多少？</h2><button class="ghost" data-go="toy">看三条请求的反例</button></div>
+  <p class="body">单独考察固定的 8,192 → 16,384 页。${b===16?"细日志参考增量": "新增命中占总输入的安全范围"}为 <b>${growth}</b>。${display&&b!==16?"同一模型的细日志参考为 <b>"+pct(row.gain_native_tokens,n)+"</b>。":""}增量必须沿同一条细轨迹计算。逐条请求取界再相加可以保证覆盖，范围可能较宽。</p>`;
+}
+function draw(curves,n,b,t,idx,display) {
+ const svg=$("chart"), W=Math.max(238,Math.floor(svg.getBoundingClientRect().width||540)), small=W<420;
+ const H=small?229:258, x0=small?34:42, x1=W-13, y0=16, y1=H-31;
+ svg.setAttribute("viewBox",[0,0,W,H].join(" "));
+ const X=i=>x0+(x1-x0)*i/(capacities.length-1);
+ const low=(b===16?curves.native:curves.low).sample;
+ const high=(b===16?curves.native:curves.high).sample;
+ const top=Math.min(100,Math.max(40,Math.ceil(Math.max(t,100*high.at(-1)/n)/20)*20));
+ const y=v=>y1-(y1-y0)*v/top, Y=v=>y(100*v/n);
+ const path=(a)=>a.map((v,i)=>X(i).toFixed(2)+","+Y(v).toFixed(2));
+ let out=`<title>当前容量 ${fmt(capacities[idx])} 页，命中占比 ${pct(low[idx],n)} 至 ${pct(high[idx],n)}</title>`;
+ for(let j=0;j<=top;j+=20)out+=`<line x1="${x0}" x2="${x1}" y1="${y(j)}" y2="${y(j)}" stroke="#dce6e2" stroke-dasharray="4 4"/><text x="${x0-6}" y="${y(j)+4}" font-size="11" text-anchor="end">${j}%</text>`;
+ for(let i=0;i<=64;i+=small?16:8){
+   let c=capacities[i], label=c>=1048576?c/1048576+"M":c>=1024?c/1024+"K":c;
+   out+=`<text x="${X(i)}" y="${y1+21}" font-size="11" text-anchor="middle">${label}</text>`;
+ }
+ if(b!==16)out+=`<polygon points="${[...path(low),...path(high).reverse()].join(" ")}" fill="#c7ece1"/>`;
+ const line=(a,color,dash,w)=>`<polyline points="${path(a).join(" ")}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linejoin="round" stroke-dasharray="${dash}"/><circle cx="${X(idx)}" cy="${Y(a[idx])}" r="4" stroke="white" stroke-width="1.3" fill="${color}"/>`;
+ out+=`<line x1="${X(idx)}" x2="${X(idx)}" y1="${y0}" y2="${y1}" stroke="#446e73" stroke-width="1.4" stroke-dasharray="3 4"/><line x1="${x0}" x2="${x1}" y1="${y(t)}" y2="${y(t)}" stroke="#b35515" stroke-width="1.8" stroke-dasharray="7 4"/>`;
+ if(b!==16)out+=line(low,"#007363","",1.7)+line(high,"#007363","",1.7)+line(curves.mid.sample,"#8962a5","5 3",1.7);
+ if(display)out+=line(curves.native.sample,"#102f3c","",2.7);
+ svg.innerHTML=out;
+}
+
+function extra(name){
+ const plan=E.plans[name], a=plan.action, measurement=E.measurements[name], n=rows[name+"-512"].tokens;
+ const q=a.checkpoint_tokens/16;
+ let tables="";
+ if(measurement){
+  const variants=measurement.totals;
+  tables=`<div class="panel"><h2>在 ${names[name]} 上模拟补采</h2>
+  <p class="body">先用 512 token 粗日志定位置，再从公开 16 token 细日志读出那一处。宽度等于命中占比的上界减下界。右侧为 6 个容量、8 个目标中可以下结论的数量。</p>
+  <div class="tbl"><table><thead><tr><th>补采方式</th><th>新增标记数</th><th>无限容量宽度</th><th>8,192 页宽度</th><th>可判定</th></tr></thead><tbody>
+  ${["baseline",...[...new Set([1,16,31,q])].sort((x,y)=>x-y).map(k=>"q"+k),"uniform256"].map(k=>{
+   const x=variants[k], best=k==="q"+q;
+   const title=k==="uniform256"?"全程改为每 256 token":k==="baseline"?"不追加":`第 ${16*Number(k.slice(1))} 个 token${best?" · 建议位置":""}`;
+   const diff=(m)=> (100*m/n).toFixed(2)+" 个百分点";
+   return `<tr class="${best?"pick":""}"><td>${title}</td><td>${fmt(x.extra_ids)}</td><td>${diff(x.infinity_width_tokens)}</td><td>${diff(x.hit_tokens_8192[1]-x.hit_tokens_8192[0])}</td><td>${x.decided} / 48</td></tr>`;
+  }).join("")}</tbody></table></div>
+  <p class="notebar air">${name==="traceB"?"按最坏情形选择第 176 个 token，能判定 32 个设置。全程改用 256 token 能判定 34 个，但要追加 300,156 个标记。两种方案在 8,192 页、目标 40% 时都还不足以确定结论。":"这份数据的选择恰好是第一块的中点。更密的标记通常需要更多采集开销。数的是记录条数，实际字节数还与编码有关。"}</p></div>`;
+ }else tables=`<div class="panel"><h2>这里不能验证补采效果</h2><p>公开的 ${names[name]} 文件只提供每 512 个 token 的标记。现有文件能告诉我们该向数据持有人索取哪个位置，无法直接恢复它。向源端补采或修改下一次的采集格式后才能复核。</p></div>`;
+ $("extra").innerHTML=`<div class="grid">
+ <div class="hero"><span class="tag">附加研究 · 固定位置的整前缀标记</span><h2>建议记录第几个 token？</h2><div class="big">第 ${fmt(a.checkpoint_tokens)} 个</div><p>${names[name]} 有 ${fmt(a.required_ids)} 条请求抵达此处。每条只加一个标记，用来判断从开头到当前位置是否完全相同。</p><p class="hr">这个规则尽量缩小无限容量时最坏回答留下的区间。它不能保证在某个有限容量下最优。</p></div>
+ <div class="panel"><h2>在读到答案前能保证什么？</h2><p class="body">固定这批请求的长度和粗标记，假设所有完整细页都可命中，且永不逐出。比较所有可能的新增标记。</p>
+ <div class="metricrow air">${num(fmt(a.original_width_tokens),"原区间宽度 · token")}</div>
+ <div class="metricrow air">${num(fmt(a.guaranteed_reduction_tokens),"至少缩小 · token")}</div>
+ <div class="metricrow air">${num(fmt(a.worst_remaining_width_tokens),"剩余宽度至多 · token")}</div></div></div>
+ ${tables}
+ <article class="panel"><h2>位置是怎样算出来的？</h2>
+ <p class="body">把每个粗父节点下不同的完整子块各记一条长度为 31 的未知路径，每个不满粗块的尾部按完整细页数另记一条。删去其中一条最长的，余下每条长度 ℓ 在块内第 k 页的最低贡献如下。</p>
+ <pre>至少缩小的页数 = max(0, min(k, ℓ − k + 1))</pre>
+ <p class="body air">与其他分支共用到第 k 页，至少省去 k 个可能不同的节点。单独分开，至少排除原先可能共享的后 ℓ − k + 1 页。两项可取小，且有一个共同构造能达到这个下限。对同一绝对深度求和，取总数最大的位置。</p>
+ <details><summary>为何不能把最优性用于有限容量？</summary><p>两条不同的完整粗块各含五页。额外记录第 1 至 4 页，最坏情况下，无限容量区间依次可缩小 1、2、2、1 页。容量只有 1 页时，四个数字变成 1、0、0、0。此时只有首页能留下来。</p></details>
+ <details><summary>如何用自己的日志验证？</summary><p>从命令行先给出建议。若持有者能补采，对长度足够的行增加 checkpoint_id，再调用 refine。这个四请求样例的单位是每页 1 token。</p><pre>python3 -m prefixscope recommend examples/marked.jsonl --block 5 --page 1
+python3 -m prefixscope refine examples/marked.jsonl --block 5 --page 1 --at-token 7 --goal 0.33 --capacity 34</pre></details></article>`;
+}
+const toys=[["00","10","20"],["00","01","02"],["00","10","01"]];
+function replay(paths,c){
+ let entries=[], hits=0, stack=[];
+ for(const path of paths){
+  const pages=[path[0],path];let n=0;
+  for(const item of pages){if(!stack.includes(item))break; n++}
+  hits+=n;const old=stack;
+  stack=pages.concat(stack.filter(x=>!pages.includes(x))).slice(0,c);
+  entries.push({path,old,stack,n});
+ }
+ return {entries,hits};
+}
+function toy(){
+ $("cases").innerHTML='<table><thead><tr><th>细路径</th><th>2 页</th><th>3 页</th><th>新增</th></tr></thead><tbody>'+toys.map((p,i)=>{
+  const a=replay(p,2).hits,b=replay(p,3).hits;
+  return `<tr class="${selected===i?"pick":""}"><td><button class="quiet code" data-case="${i}">${p.join(" · ")}</button></td><td>${a}</td><td>${b}</td><td>${b-a}</td></tr>`;
+ }).join("")+"</tbody></table>";
+ const paths=toys[selected], info=replay(paths,toyCapacity);
+ $("toyTitle").textContent=["第一处分开","最后一页分开","A 和 C 共享首页"][selected]+" · 总命中 "+info.hits+" 页";
+ for(const b of document.querySelectorAll("[data-cap]"))b.setAttribute("aria-pressed",String(+b.dataset.cap===toyCapacity));
+ const chips=arr=>arr.length?arr.map(x=>`<span class="dot">${x}</span>`).join(" "):"空";
+ $("steps").innerHTML='<table><thead><tr><th>到达请求</th><th>读取前 · 最近在左</th><th>命中页</th><th>写入后 · 最近在左</th></tr></thead><tbody>'+info.entries.map((row,i)=>`<tr><td>${"ABC"[i]}　${row.path}</td><td>${chips(row.old)}</td><td>${row.n}</td><td>${chips(row.stack)}</td></tr>`).join("")+"</tbody></table>";
+ $("story").textContent=[
+ "每条请求的首页都不同，多一页存储也没有可复用的内容。",
+ "三个请求的首页相同。保留两页已经能命中两次首页，多留一页没有新增命中。",
+ "B 占了最近的两个位置。C 需要的首页 0 在栈中排第三。"+(toyCapacity===2?"保留两页时它被挤出，切换到三页试试。":"多保留一页，恰好让 C 多命中一页。两条极端轨迹的新增命中却都是零。")
+ ][selected];
+}
+function study(){
+ const scores=Y.overall;
+ const near=R.rows.filter(r=>r.key.endsWith("-512")&&r.gain_native_tokens!==undefined).flatMap(r=>r.table);
+ $("study").innerHTML=`<div class="panel"><h2>先遮住细标记，再打开原始记录复算</h2><p class="body">四份 Qwen 日志共 269,681 条请求，每份从冷缓存开始。把 16 token 的路径粗化到 5 档，先保存每请求的命中排名和完整容量曲线，再读原始粒度核对。同一批请求在各档重复使用。</p>
+ <div class="metricrow air">${num(scores.yes,"保证达标") + num(scores.no,"一定不达标") +num(scores.unknown,"信息不足") + num("0 / "+(scores.no+scores.yes),"明确判断与参考不符")}</div></div>
+ <div class="panel"><h2>门槛的选择会改变覆盖率</h2>
+ <div class="tbl"><table><thead><tr><th>日志块长</th><th>可判定 / 192</th><th>固定半共享误判</th><th>取下界误判</th><th>取上界误判</th><th>删尾误判</th></tr></thead><tbody>
+ ${levels.slice(0,5).map(b=>{const r=Y.aggregate[b],err=k=>(r[k+"_fp"]||0)+(r[k+"_fn"]||0);return `<tr><td>${b} token</td><td>${192-r.unknown}</td><td>${err('mid')}</td><td>${err('low')}</td><td>${err('high')}</td><td>${err('drop')}</td></tr>`}).join("")}</tbody></table></div>
+ <p class="notebar">4 份日志 × 5 档粒度 × 6 档容量 × 8 个目标共 960 个条件。512 档下，40% 目标有 ${near.filter(r=>r.decisions[3]==="unknown").length}/24 项不确定，80% 目标却有 ${near.filter(r=>r.decisions[7]==="no").length}/24 项可直接排除。可判定比例依赖选取的目标。</p>
+ <p class="body air">取固定半共享时，960 个条件都给二元判断，错 19 个。区间法给出 878 个明确判断，另 82 个保留。前者适合允许错误的粗筛，后者支持必须承诺的判断。</p></div>
+ <div class="panel"><h2>同一个问题，最粗能用多少？</h2><p class="body">把同一份日志、容量和目标视为一个问题，删除跨粒度重复后有 192 个。逐次细化到能明确回答为止。</p>
+ <div class="flex air">${levels.map(b=>`<div class="numbers"><small>${b} token</small><b>${Y.coarsest[b]} 项</b></div>`).join("")}</div></div>
+ <div class="panel"><h2>如何检查推导没有写错？</h2>
+ <details open><summary>逐条核对与独立枚举</summary><p>把每条请求按可命中的连续排名区间保存。比较相应页的名次即可一次核对所有整数容量。另用显式缓存逐项比对 2,744 个小型观测、80,501 个请求与容量组合。扩容外界在 62,621 个组合都覆盖了实际增量，但只有 17,351 个组合两端都恰好可达。</p></details>
+ <details><summary>何时不能沿用这个结论？</summary><p>并发锁页、解码写入、有限模型词表、租户隔离以及根据命中动态路由都会改变问题。短尾标记即使存在也被主动舍弃。若知道它代表多少内容，或还保留跨父节点的身份关系，区间可能进一步缩小。</p></details>
+ <details><summary>从日志到完整曲线</summary><p>源码包内的 data 目录可直接复算。命令不调用模型。预计生成数百 MB 临时文件，请使用单独的工作目录。</p><pre>python3 -B tools/evaluate.py --work scratch --compare reports/results.json
+python3 -B tools/spotcheck.py --work scratch
+python3 -B tools/checkpoints.py --work scratch --compare reports/checkpoints.json
+python3 -B tools/report.py --curves scratch/reports/curves.json.gz --check</pre><p>完整曲线规范 JSON 的 SHA-256</p><code>${R.curves_sha256}</code></details></div>`;
+}
+$("cap").max=capacities.length-1;
+function reset(){
+ $("source").value="traceB"; $("block").value="512"; $("cap").value=capacities.indexOf(8192);
+ $("goal").value="40"; $("truth").checked=true;$("tie").checked=false;render();
+}
+$("reset").onclick=reset;
+document.addEventListener("click",ev=>{
+ const b=ev.target.closest("button");
+ if(!b)return;
+ if(b.dataset.tab||b.dataset.go){setTab(b.dataset.tab||b.dataset.go);if(b.dataset.go)$("toy").scrollIntoView({block:"start"})}
+ if(b.dataset.size){$("block").value=b.dataset.size;render();$("choices").scrollIntoView({block:"start"})}
+ if(b.dataset.case!==undefined){selected=+b.dataset.case;toy()}
+ if(b.dataset.cap){toyCapacity=+b.dataset.cap;toy()}
+});
+for(let id of ["source","block","cap","goal","truth","tie"])$(id).addEventListener(["cap","goal"].includes(id)?"input":"change",render);
+let pending;window.addEventListener("resize",()=>{cancelAnimationFrame(pending);pending=requestAnimationFrame(render)});
+reset();
+</script>
+</body>
+</html>

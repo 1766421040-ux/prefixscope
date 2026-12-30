@@ -1,0 +1,1558 @@
+{
+  "schema": "prefixscope/physical-certificates-v2",
+  "plan": "b4763170574e11e48d967dc0856ce269e0982e94feb12242365d17477b56ea29",
+  "base": "1adaa36407577e27e6d053452a9d14083c5c0b38d7bb6ebf6a08dc3b9bbd1a57",
+  "capacities": [
+    8192,
+    16384
+  ],
+  "rows": {
+    "thinking": {
+      "observation_sha256": "d295d2bf20f7410e859f72e10bac7346fe552efa62e5b3f74115f020cb98357e",
+      "requests": 10812,
+      "input_tokens": 51496311,
+      "page": 16,
+      "block": 512,
+      "path_sha256": [
+        "e50ddce8e7da82493da91d6819f5a8455b52a8989ec8bd24f15d6c8f21c01f39",
+        "e0e1b6efcbd77c8a8a0a7cb87b7b0af8f532c93fac5e529db4ebf080dd462cae",
+        "2fbeafdfc8e0869d38d752026fca5ebd931f886982f0cdfc7b06567cc7e601bb"
+      ],
+      "levels": {
+        "8192": {
+          "bound_pages": [
+            938480,
+            1196316
+          ],
+          "witness_pages": [
+            938481,
+            1196289,
+            969944
+          ],
+          "targets": {
+            "1/10": {
+              "required_pages": 321852,
+              "status": "guaranteed"
+            },
+            "1/5": {
+              "required_pages": 643704,
+              "status": "guaranteed"
+            },
+            "3/10": {
+              "required_pages": 965556,
+              "status": "both"
+            },
+            "2/5": {
+              "required_pages": 1287408,
+              "status": "impossible"
+            },
+            "1/2": {
+              "required_pages": 1609260,
+              "status": "impossible"
+            },
+            "3/5": {
+              "required_pages": 1931112,
+              "status": "impossible"
+            },
+            "7/10": {
+              "required_pages": 2252964,
+              "status": "impossible"
+            },
+            "4/5": {
+              "required_pages": 2574816,
+              "status": "impossible"
+            }
+          }
+        },
+        "16384": {
+          "bound_pages": [
+            1081544,
+            1329394
+          ],
+          "witness_pages": [
+            1081545,
+            1329357,
+            1228414
+          ],
+          "targets": {
+            "1/10": {
+              "required_pages": 321852,
+              "status": "guaranteed"
+            },
+            "1/5": {
+              "required_pages": 643704,
+              "status": "guaranteed"
+            },
+            "3/10": {
+              "required_pages": 965556,
+              "status": "guaranteed"
+            },
+            "2/5": {
+              "required_pages": 1287408,
+              "status": "both"
+            },
+            "1/2": {
+              "required_pages": 1609260,
+              "status": "impossible"
+            },
+            "3/5": {
+              "required_pages": 1931112,
+              "status": "impossible"
+            },
+            "7/10": {
+              "required_pages": 2252964,
+              "status": "impossible"
+            },
+            "4/5": {
+              "required_pages": 2574816,
+              "status": "impossible"
+            }
+          }
+        }
+      },
+      "gain": {
+        "bound_pages": [
+          103425,
+          390914
+        ],
+        "witness_pages": [
+          143064,
+          133068,
+          258470
+        ],
+        "targets": {
+          "1/100": {
+            "required_pages": 32186,
+            "status": "guaranteed"
+          },
+          "1/50": {
+            "required_pages": 64371,
+            "status": "guaranteed"
+          },
+          "1/20": {
+            "required_pages": 160926,
+            "status": "both"
+          },
+          "1/10": {
+            "required_pages": 321852,
+            "status": "open"
+          },
+          "3/20": {
+            "required_pages": 482778,
+            "status": "impossible"
+          }
+        }
+      },
+      "gain_from_totals": {
+        "bound_pages": [
+          0,
+          390914
+        ],
+        "witness_pages": [
+          143064,
+          133068,
+          258470
+        ],
+        "targets": {
+          "1/100": {
+            "required_pages": 32186,
+            "status": "open"
+          },
+          "1/50": {
+            "required_pages": 64371,
+            "status": "open"
+          },
+          "1/20": {
+            "required_pages": 160926,
+            "status": "both"
+          },
+          "1/10": {
+            "required_pages": 321852,
+            "status": "open"
+          },
+          "3/20": {
+            "required_pages": 482778,
+            "status": "impossible"
+          }
+        }
+      },
+      "receipt_sha256": "15fa99bdfb138d90403c15e9aa393d4b43e172348d9319db9f2ef4b995dd27e7",
+      "gap_receipt_sha256": "ae22546dc57a150ac9200ff1f50d7f2dc15859cb63db18c43f7d56583abd435c",
+      "gap_stats": {
+        "fresh": 56182,
+        "reuse_after_gap": 7037,
+        "known": 43082
+      },
+      "constructions": [
+        "split_early",
+        "share_31",
+        "reuse_after_gap"
+      ],
+      "new_gain_witnesses": [
+        "1/20"
+      ]
+    },
+    "traceA": {
+      "observation_sha256": "f19bc834789104f4a17e5bbd5b8b6994c5a9165de7ca989daed79611aeff2354",
+      "requests": 43058,
+      "input_tokens": 100382715,
+      "page": 16,
+      "block": 512,
+      "path_sha256": [
+        "7e82fc441ee96beb4efc9f76150de0148e82fb513e5ff7e236ba89698f0e5a32",
+        "1be5fd0db744c2024f9796fd75e3d1874799099941b53b95737b446f57d87816",
+        "c1821a9ade3bd93687f4635e51cdae3dce7e13c8dafb025f8dd33721a335d416"
+      ],
+      "levels": {
+        "8192": {
+          "bound_pages": [
+            547581,
+            1606647
+          ],
+          "witness_pages": [
+            547581,
+            1606623,
+            645895
+          ],
+          "targets": {
+            "1/10": {
+              "required_pages": 627392,
+              "status": "both"
+            },
+            "1/5": {
+              "required_pages": 1254784,
+              "status": "both"
+            },
+            "3/10": {
+              "required_pages": 1882176,
+              "status": "impossible"
+            },
+            "2/5": {
+              "required_pages": 2509568,
+              "status": "impossible"
+            },
+            "1/2": {
+              "required_pages": 3136960,
+              "status": "impossible"
+            },
+            "3/5": {
+              "required_pages": 3764352,
+              "status": "impossible"
+            },
+            "7/10": {
+              "required_pages": 4391744,
+              "status": "impossible"
+            },
+            "4/5": {
+              "required_pages": 5019136,
+              "status": "impossible"
+            }
+          }
+        },
+        "16384": {
+          "bound_pages": [
+            611511,
+            1684508
+          ],
+          "witness_pages": [
+            611515,
+            1684425,
+            1261628
+          ],
+          "targets": {
+            "1/10": {
+              "required_pages": 627392,
+              "status": "both"
+            },
+            "1/5": {
+              "required_pages": 1254784,
+              "status": "both"
+            },
+            "3/10": {
+              "required_pages": 1882176,
+              "status": "impossible"
+            },
+            "2/5": {
+              "required_pages": 2509568,
+              "status": "impossible"
+            },
+            "1/2": {
+              "required_pages": 3136960,
+              "status": "impossible"
+            },
+            "3/5": {
+              "required_pages": 3764352,
+              "status": "impossible"
+            },
+            "7/10": {
+              "required_pages": 4391744,
+              "status": "impossible"
+            },
+            "4/5": {
+              "required_pages": 5019136,
+              "status": "impossible"
+            }
+          }
+        }
+      },
+      "gain": {
+        "bound_pages": [
+          34792,
+          1136927
+        ],
+        "witness_pages": [
+          63934,
+          77802,
+          615733
+        ],
+        "targets": {
+          "1/100": {
+            "required_pages": 62740,
+            "status": "open"
+          },
+          "1/50": {
+            "required_pages": 125479,
+            "status": "both"
+          },
+          "1/20": {
+            "required_pages": 313696,
+            "status": "both"
+          },
+          "1/10": {
+            "required_pages": 627392,
+            "status": "open"
+          },
+          "3/20": {
+            "required_pages": 941088,
+            "status": "open"
+          }
+        }
+      },
+      "gain_from_totals": {
+        "bound_pages": [
+          0,
+          1136927
+        ],
+        "witness_pages": [
+          63934,
+          77802,
+          615733
+        ],
+        "targets": {
+          "1/100": {
+            "required_pages": 62740,
+            "status": "open"
+          },
+          "1/50": {
+            "required_pages": 125479,
+            "status": "both"
+          },
+          "1/20": {
+            "required_pages": 313696,
+            "status": "both"
+          },
+          "1/10": {
+            "required_pages": 627392,
+            "status": "open"
+          },
+          "3/20": {
+            "required_pages": 941088,
+            "status": "open"
+          }
+        }
+      },
+      "receipt_sha256": "9004cd77ac65371ed28db7445ffeaa2ed2161ee434549a393756356093ed11c1",
+      "gap_receipt_sha256": "dc8620edb0cdeab571bb8fac44cc363a72a87dd38fbae57a3744721615118c2f",
+      "gap_stats": {
+        "fresh": 92468,
+        "reuse_after_gap": 27618,
+        "known": 97833
+      },
+      "constructions": [
+        "split_early",
+        "share_31",
+        "reuse_after_gap"
+      ],
+      "new_gain_witnesses": [
+        "1/50",
+        "1/20"
+      ]
+    },
+    "traceB": {
+      "observation_sha256": "194247b38628478b52be0068d0bb852ac7fa8d6facc92694e6a5b5c7161f631c",
+      "requests": 172800,
+      "input_tokens": 158029113,
+      "page": 16,
+      "block": 512,
+      "path_sha256": [
+        "41bf324cb634e43d367bd9632f1c12290017d52c851350e6de391cf673912990",
+        "d2325b861e9f8cdedce280781f9abd3f521a4df85c2ecf7475df60f8e58521ca",
+        "7502aedddcadee6abe3146edd3deea282e8b066afd84045bad0389b69228a979"
+      ],
+      "levels": {
+        "8192": {
+          "bound_pages": [
+            2019265,
+            6216996
+          ],
+          "witness_pages": [
+            2019265,
+            6216292,
+            2236084
+          ],
+          "targets": {
+            "1/10": {
+              "required_pages": 987682,
+              "status": "guaranteed"
+            },
+            "1/5": {
+              "required_pages": 1975364,
+              "status": "guaranteed"
+            },
+            "3/10": {
+              "required_pages": 2963046,
+              "status": "both"
+            },
+            "2/5": {
+              "required_pages": 3950728,
+              "status": "both"
+            },
+            "1/2": {
+              "required_pages": 4938410,
+              "status": "both"
+            },
+            "3/5": {
+              "required_pages": 5926092,
+              "status": "both"
+            },
+            "7/10": {
+              "required_pages": 6913774,
+              "status": "impossible"
+            },
+            "4/5": {
+              "required_pages": 7901456,
+              "status": "impossible"
+            }
+          }
+        },
+        "16384": {
+          "bound_pages": [
+            2442978,
+            6510911
+          ],
+          "witness_pages": [
+            2442978,
+            6510170,
+            5256407
+          ],
+          "targets": {
+            "1/10": {
+              "required_pages": 987682,
+              "status": "guaranteed"
+            },
+            "1/5": {
+              "required_pages": 1975364,
+              "status": "guaranteed"
+            },
+            "3/10": {
+              "required_pages": 2963046,
+              "status": "both"
+            },
+            "2/5": {
+              "required_pages": 3950728,
+              "status": "both"
+            },
+            "1/2": {
+              "required_pages": 4938410,
+              "status": "both"
+            },
+            "3/5": {
+              "required_pages": 5926092,
+              "status": "both"
+            },
+            "7/10": {
+              "required_pages": 6913774,
+              "status": "impossible"
+            },
+            "4/5": {
+              "required_pages": 7901456,
+              "status": "impossible"
+            }
+          }
+        }
+      },
+      "gain": {
+        "bound_pages": [
+          21981,
+          4491646
+        ],
+        "witness_pages": [
+          423713,
+          293878,
+          3020323
+        ],
+        "targets": {
+          "1/100": {
+            "required_pages": 98769,
+            "status": "open"
+          },
+          "1/50": {
+            "required_pages": 197537,
+            "status": "open"
+          },
+          "1/20": {
+            "required_pages": 493841,
+            "status": "both"
+          },
+          "1/10": {
+            "required_pages": 987682,
+            "status": "both"
+          },
+          "3/20": {
+            "required_pages": 1481523,
+            "status": "both"
+          }
+        }
+      },
+      "gain_from_totals": {
+        "bound_pages": [
+          0,
+          4491646
+        ],
+        "witness_pages": [
+          423713,
+          293878,
+          3020323
+        ],
+        "targets": {
+          "1/100": {
+            "required_pages": 98769,
+            "status": "open"
+          },
+          "1/50": {
+            "required_pages": 197537,
+            "status": "open"
+          },
+          "1/20": {
+            "required_pages": 493841,
+            "status": "both"
+          },
+          "1/10": {
+            "required_pages": 987682,
+            "status": "both"
+          },
+          "3/20": {
+            "required_pages": 1481523,
+            "status": "both"
+          }
+        }
+      },
+      "receipt_sha256": "a96ff0e9658145508572b04f748886e1184a1559997ef2a80afd054e680558fa",
+      "gap_receipt_sha256": "ca7fed8f17df7d5d5ec2e8480586679ae8d2876e837342b4772d325fb4c052ce",
+      "gap_stats": {
+        "fresh": 156412,
+        "reuse_after_gap": 138420,
+        "known": 104880
+      },
+      "constructions": [
+        "split_early",
+        "share_31",
+        "reuse_after_gap"
+      ],
+      "new_gain_witnesses": [
+        "1/20",
+        "1/10",
+        "3/20"
+      ]
+    },
+    "coder": {
+      "observation_sha256": "239a48dd3e998f5f0876c32660c457134b9f559369effa5f4037099a1ff5a2ca",
+      "requests": 43011,
+      "input_tokens": 247212429,
+      "page": 16,
+      "block": 512,
+      "path_sha256": [
+        "9f8829032cbbde0fcad22a9174522dbc30d2c561e32c06e8b6f22dd2c13fa69e",
+        "f21005102bc5e93d9ad369362755d2663d92da25762f6ead84453adc991d47ca",
+        "537fe57df7852f0e52527ebc33af5144319e57f579be29ff02f67415216d6f8f"
+      ],
+      "levels": {
+        "8192": {
+          "bound_pages": [
+            3887443,
+            5224481
+          ],
+          "witness_pages": [
+            3887450,
+            5224435,
+            4041120
+          ],
+          "targets": {
+            "1/10": {
+              "required_pages": 1545078,
+              "status": "guaranteed"
+            },
+            "1/5": {
+              "required_pages": 3090156,
+              "status": "guaranteed"
+            },
+            "3/10": {
+              "required_pages": 4635234,
+              "status": "both"
+            },
+            "2/5": {
+              "required_pages": 6180311,
+              "status": "impossible"
+            },
+            "1/2": {
+              "required_pages": 7725389,
+              "status": "impossible"
+            },
+            "3/5": {
+              "required_pages": 9270467,
+              "status": "impossible"
+            },
+            "7/10": {
+              "required_pages": 10815544,
+              "status": "impossible"
+            },
+            "4/5": {
+              "required_pages": 12360622,
+              "status": "impossible"
+            }
+          }
+        },
+        "16384": {
+          "bound_pages": [
+            4898101,
+            6142464
+          ],
+          "witness_pages": [
+            4898113,
+            6142430,
+            5529933
+          ],
+          "targets": {
+            "1/10": {
+              "required_pages": 1545078,
+              "status": "guaranteed"
+            },
+            "1/5": {
+              "required_pages": 3090156,
+              "status": "guaranteed"
+            },
+            "3/10": {
+              "required_pages": 4635234,
+              "status": "guaranteed"
+            },
+            "2/5": {
+              "required_pages": 6180311,
+              "status": "impossible"
+            },
+            "1/2": {
+              "required_pages": 7725389,
+              "status": "impossible"
+            },
+            "3/5": {
+              "required_pages": 9270467,
+              "status": "impossible"
+            },
+            "7/10": {
+              "required_pages": 10815544,
+              "status": "impossible"
+            },
+            "4/5": {
+              "required_pages": 12360622,
+              "status": "impossible"
+            }
+          }
+        }
+      },
+      "gain": {
+        "bound_pages": [
+          763488,
+          2255021
+        ],
+        "witness_pages": [
+          1010663,
+          917995,
+          1488813
+        ],
+        "targets": {
+          "1/100": {
+            "required_pages": 154508,
+            "status": "guaranteed"
+          },
+          "1/50": {
+            "required_pages": 309016,
+            "status": "guaranteed"
+          },
+          "1/20": {
+            "required_pages": 772539,
+            "status": "open"
+          },
+          "1/10": {
+            "required_pages": 1545078,
+            "status": "open"
+          },
+          "3/20": {
+            "required_pages": 2317617,
+            "status": "impossible"
+          }
+        }
+      },
+      "gain_from_totals": {
+        "bound_pages": [
+          0,
+          2255021
+        ],
+        "witness_pages": [
+          1010663,
+          917995,
+          1488813
+        ],
+        "targets": {
+          "1/100": {
+            "required_pages": 154508,
+            "status": "open"
+          },
+          "1/50": {
+            "required_pages": 309016,
+            "status": "open"
+          },
+          "1/20": {
+            "required_pages": 772539,
+            "status": "open"
+          },
+          "1/10": {
+            "required_pages": 1545078,
+            "status": "open"
+          },
+          "3/20": {
+            "required_pages": 2317617,
+            "status": "impossible"
+          }
+        }
+      },
+      "receipt_sha256": "fb35eb521bda6a6e76127ec48fb16479950326a8ef948c08fb7da3a733b8d766",
+      "gap_receipt_sha256": "04c8b8e7390f28abbf497afb80ef8482f5e5265878f244e55005b2e4289c92fc",
+      "gap_stats": {
+        "fresh": 180398,
+        "reuse_after_gap": 18393,
+        "known": 305186
+      },
+      "constructions": [
+        "split_early",
+        "share_31",
+        "reuse_after_gap"
+      ],
+      "new_gain_witnesses": []
+    },
+    "conversation": {
+      "observation_sha256": "b107b036499b5957f41532da38432add24e7c567bd46a6f867345edb71d49fb5",
+      "requests": 12031,
+      "input_tokens": 144793823,
+      "page": 16,
+      "block": 512,
+      "path_sha256": [
+        "5c7ee605771dde5d706b894d3cfad6d41686eee5d3811c0acb57f87c173ff813",
+        "b5b030a0069d938b25bf7d40156a6bbf099face1fd30c7325b0b6e9ba4d0559f",
+        "3305a6ad418e521e5770bf70ce640dc7efab44fc546ee129204065405ea86a6a"
+      ],
+      "levels": {
+        "8192": {
+          "bound_pages": [
+            386880,
+            751882
+          ],
+          "witness_pages": [
+            386880,
+            751881,
+            401525
+          ],
+          "targets": {
+            "1/10": {
+              "required_pages": 904962,
+              "status": "impossible"
+            },
+            "1/5": {
+              "required_pages": 1809923,
+              "status": "impossible"
+            },
+            "3/10": {
+              "required_pages": 2714885,
+              "status": "impossible"
+            },
+            "2/5": {
+              "required_pages": 3619846,
+              "status": "impossible"
+            },
+            "1/2": {
+              "required_pages": 4524807,
+              "status": "impossible"
+            },
+            "3/5": {
+              "required_pages": 5429769,
+              "status": "impossible"
+            },
+            "7/10": {
+              "required_pages": 6334730,
+              "status": "impossible"
+            },
+            "4/5": {
+              "required_pages": 7239692,
+              "status": "impossible"
+            }
+          }
+        },
+        "16384": {
+          "bound_pages": [
+            389296,
+            754045
+          ],
+          "witness_pages": [
+            389296,
+            754044,
+            597699
+          ],
+          "targets": {
+            "1/10": {
+              "required_pages": 904962,
+              "status": "impossible"
+            },
+            "1/5": {
+              "required_pages": 1809923,
+              "status": "impossible"
+            },
+            "3/10": {
+              "required_pages": 2714885,
+              "status": "impossible"
+            },
+            "2/5": {
+              "required_pages": 3619846,
+              "status": "impossible"
+            },
+            "1/2": {
+              "required_pages": 4524807,
+              "status": "impossible"
+            },
+            "3/5": {
+              "required_pages": 5429769,
+              "status": "impossible"
+            },
+            "7/10": {
+              "required_pages": 6334730,
+              "status": "impossible"
+            },
+            "4/5": {
+              "required_pages": 7239692,
+              "status": "impossible"
+            }
+          }
+        }
+      },
+      "gain": {
+        "bound_pages": [
+          1687,
+          367165
+        ],
+        "witness_pages": [
+          2416,
+          2163,
+          196174
+        ],
+        "targets": {
+          "1/100": {
+            "required_pages": 90497,
+            "status": "both"
+          },
+          "1/50": {
+            "required_pages": 180993,
+            "status": "both"
+          },
+          "1/20": {
+            "required_pages": 452481,
+            "status": "impossible"
+          },
+          "1/10": {
+            "required_pages": 904962,
+            "status": "impossible"
+          },
+          "3/20": {
+            "required_pages": 1357443,
+            "status": "impossible"
+          }
+        }
+      },
+      "gain_from_totals": {
+        "bound_pages": [
+          0,
+          367165
+        ],
+        "witness_pages": [
+          2416,
+          2163,
+          196174
+        ],
+        "targets": {
+          "1/100": {
+            "required_pages": 90497,
+            "status": "both"
+          },
+          "1/50": {
+            "required_pages": 180993,
+            "status": "both"
+          },
+          "1/20": {
+            "required_pages": 452481,
+            "status": "impossible"
+          },
+          "1/10": {
+            "required_pages": 904962,
+            "status": "impossible"
+          },
+          "3/20": {
+            "required_pages": 1357443,
+            "status": "impossible"
+          }
+        }
+      },
+      "receipt_sha256": "566001395d7d2d0b104690e3b33191996b5c9809c2176795c3f42a2bebee855d",
+      "gap_receipt_sha256": "1e14b165c753dc002db37c6c9286fef1af1e1a217fecad2f65deed829c20b65d",
+      "gap_stats": {
+        "fresh": 176236,
+        "reuse_after_gap": 6362,
+        "known": 105592
+      },
+      "constructions": [
+        "split_early",
+        "share_31",
+        "reuse_after_gap"
+      ],
+      "new_gain_witnesses": [
+        "1/100",
+        "1/50"
+      ]
+    },
+    "toolagent": {
+      "observation_sha256": "2d722ec4541e96df470399e1951cb20494adb7cdd1432d23e5d65bef959485d7",
+      "requests": 23608,
+      "input_tokens": 202940084,
+      "page": 16,
+      "block": 512,
+      "path_sha256": [
+        "8596d8c16a512cc2670c5a96e69674b2bdc01e82ff7df04a22d34c4cc116ac55",
+        "0233cce2599700a99e0632507a8575eeb2db4b243f6bb4b01c01638d8c5ea7c6",
+        "d4f87b06b8a7d0b80aaa8cd2b872602ba51cd0b6c397cec477504c59ceaf0bb8"
+      ],
+      "levels": {
+        "8192": {
+          "bound_pages": [
+            4361443,
+            4987139
+          ],
+          "witness_pages": [
+            4361443,
+            4987136,
+            4460893
+          ],
+          "targets": {
+            "1/10": {
+              "required_pages": 1268376,
+              "status": "guaranteed"
+            },
+            "1/5": {
+              "required_pages": 2536752,
+              "status": "guaranteed"
+            },
+            "3/10": {
+              "required_pages": 3805127,
+              "status": "guaranteed"
+            },
+            "2/5": {
+              "required_pages": 5073503,
+              "status": "impossible"
+            },
+            "1/2": {
+              "required_pages": 6341878,
+              "status": "impossible"
+            },
+            "3/5": {
+              "required_pages": 7610254,
+              "status": "impossible"
+            },
+            "7/10": {
+              "required_pages": 8878629,
+              "status": "impossible"
+            },
+            "4/5": {
+              "required_pages": 10147005,
+              "status": "impossible"
+            }
+          }
+        },
+        "16384": {
+          "bound_pages": [
+            4431978,
+            5053672
+          ],
+          "witness_pages": [
+            4431978,
+            5053669,
+            4752545
+          ],
+          "targets": {
+            "1/10": {
+              "required_pages": 1268376,
+              "status": "guaranteed"
+            },
+            "1/5": {
+              "required_pages": 2536752,
+              "status": "guaranteed"
+            },
+            "3/10": {
+              "required_pages": 3805127,
+              "status": "guaranteed"
+            },
+            "2/5": {
+              "required_pages": 5073503,
+              "status": "impossible"
+            },
+            "1/2": {
+              "required_pages": 6341878,
+              "status": "impossible"
+            },
+            "3/5": {
+              "required_pages": 7610254,
+              "status": "impossible"
+            },
+            "7/10": {
+              "required_pages": 8878629,
+              "status": "impossible"
+            },
+            "4/5": {
+              "required_pages": 10147005,
+              "status": "impossible"
+            }
+          }
+        }
+      },
+      "gain": {
+        "bound_pages": [
+          54310,
+          692229
+        ],
+        "witness_pages": [
+          70535,
+          66533,
+          291652
+        ],
+        "targets": {
+          "1/100": {
+            "required_pages": 126838,
+            "status": "both"
+          },
+          "1/50": {
+            "required_pages": 253676,
+            "status": "both"
+          },
+          "1/20": {
+            "required_pages": 634188,
+            "status": "open"
+          },
+          "1/10": {
+            "required_pages": 1268376,
+            "status": "impossible"
+          },
+          "3/20": {
+            "required_pages": 1902564,
+            "status": "impossible"
+          }
+        }
+      },
+      "gain_from_totals": {
+        "bound_pages": [
+          0,
+          692229
+        ],
+        "witness_pages": [
+          70535,
+          66533,
+          291652
+        ],
+        "targets": {
+          "1/100": {
+            "required_pages": 126838,
+            "status": "both"
+          },
+          "1/50": {
+            "required_pages": 253676,
+            "status": "both"
+          },
+          "1/20": {
+            "required_pages": 634188,
+            "status": "open"
+          },
+          "1/10": {
+            "required_pages": 1268376,
+            "status": "impossible"
+          },
+          "3/20": {
+            "required_pages": 1902564,
+            "status": "impossible"
+          }
+        }
+      },
+      "receipt_sha256": "3421394bbf4b7acf20382db43c5f19054b90ba7d0cf1e6ff5f9592be1f3502c9",
+      "gap_receipt_sha256": "0c6b8a12b4b834a2f28f3d783bdb9242f55620d9e1b6a5e9a45d09da0cd558e0",
+      "gap_stats": {
+        "fresh": 169663,
+        "reuse_after_gap": 13376,
+        "known": 226058
+      },
+      "constructions": [
+        "split_early",
+        "share_31",
+        "reuse_after_gap"
+      ],
+      "new_gain_witnesses": [
+        "1/100",
+        "1/50"
+      ]
+    },
+    "conversation-reverse": {
+      "observation_sha256": "784375da2a46bd0369e6f0fd8ca0f5815415719873e266ca2c9de9d048647d67",
+      "requests": 12031,
+      "input_tokens": 144793823,
+      "page": 16,
+      "block": 512,
+      "path_sha256": [
+        "ed2bdb24bff9d5e3575c3ca371fe83ad66b170a9c3e97df7835ceac913174c04",
+        "e516b03a7788e4e955fada6688a712daccc32a7e45b65dfa77f39b11e09ae251",
+        "0f766f41ce67b8ecf26e70f3536a31116cb320573de1807c44007000092303be"
+      ],
+      "levels": {
+        "8192": {
+          "bound_pages": [
+            384960,
+            749479
+          ],
+          "witness_pages": [
+            384960,
+            749479,
+            400658
+          ],
+          "targets": {
+            "1/10": {
+              "required_pages": 904962,
+              "status": "impossible"
+            },
+            "1/5": {
+              "required_pages": 1809923,
+              "status": "impossible"
+            },
+            "3/10": {
+              "required_pages": 2714885,
+              "status": "impossible"
+            },
+            "2/5": {
+              "required_pages": 3619846,
+              "status": "impossible"
+            },
+            "1/2": {
+              "required_pages": 4524807,
+              "status": "impossible"
+            },
+            "3/5": {
+              "required_pages": 5429769,
+              "status": "impossible"
+            },
+            "7/10": {
+              "required_pages": 6334730,
+              "status": "impossible"
+            },
+            "4/5": {
+              "required_pages": 7239692,
+              "status": "impossible"
+            }
+          }
+        },
+        "16384": {
+          "bound_pages": [
+            390816,
+            755195
+          ],
+          "witness_pages": [
+            390816,
+            755195,
+            600052
+          ],
+          "targets": {
+            "1/10": {
+              "required_pages": 904962,
+              "status": "impossible"
+            },
+            "1/5": {
+              "required_pages": 1809923,
+              "status": "impossible"
+            },
+            "3/10": {
+              "required_pages": 2714885,
+              "status": "impossible"
+            },
+            "2/5": {
+              "required_pages": 3619846,
+              "status": "impossible"
+            },
+            "1/2": {
+              "required_pages": 4524807,
+              "status": "impossible"
+            },
+            "3/5": {
+              "required_pages": 5429769,
+              "status": "impossible"
+            },
+            "7/10": {
+              "required_pages": 6334730,
+              "status": "impossible"
+            },
+            "4/5": {
+              "required_pages": 7239692,
+              "status": "impossible"
+            }
+          }
+        }
+      },
+      "gain": {
+        "bound_pages": [
+          5484,
+          370235
+        ],
+        "witness_pages": [
+          5856,
+          5716,
+          199394
+        ],
+        "targets": {
+          "1/100": {
+            "required_pages": 90497,
+            "status": "both"
+          },
+          "1/50": {
+            "required_pages": 180993,
+            "status": "both"
+          },
+          "1/20": {
+            "required_pages": 452481,
+            "status": "impossible"
+          },
+          "1/10": {
+            "required_pages": 904962,
+            "status": "impossible"
+          },
+          "3/20": {
+            "required_pages": 1357443,
+            "status": "impossible"
+          }
+        }
+      },
+      "gain_from_totals": {
+        "bound_pages": [
+          0,
+          370235
+        ],
+        "witness_pages": [
+          5856,
+          5716,
+          199394
+        ],
+        "targets": {
+          "1/100": {
+            "required_pages": 90497,
+            "status": "both"
+          },
+          "1/50": {
+            "required_pages": 180993,
+            "status": "both"
+          },
+          "1/20": {
+            "required_pages": 452481,
+            "status": "impossible"
+          },
+          "1/10": {
+            "required_pages": 904962,
+            "status": "impossible"
+          },
+          "3/20": {
+            "required_pages": 1357443,
+            "status": "impossible"
+          }
+        }
+      },
+      "receipt_sha256": "ea28031e58972f5ebcc759b549acc6785a9890843d55034f2df96c6db7a1b635",
+      "gap_receipt_sha256": "9cbdc73fda5a163173976d22e89c8eff7324a24c07867f676811dd707443fdda",
+      "gap_stats": {
+        "fresh": 176260,
+        "reuse_after_gap": 6338,
+        "known": 105592
+      },
+      "constructions": [
+        "split_early",
+        "share_31",
+        "reuse_after_gap"
+      ],
+      "new_gain_witnesses": [
+        "1/100",
+        "1/50"
+      ]
+    },
+    "toolagent-reverse": {
+      "observation_sha256": "396e107d372da8ecb23f9f558552da71f15c91dbd35eacf03d7a13c2b87c17ca",
+      "requests": 23608,
+      "input_tokens": 202940084,
+      "page": 16,
+      "block": 512,
+      "path_sha256": [
+        "8d5eab1911c314ecea123a2e525d3dc55f9893d3c759a13935388650f06ac4c5",
+        "a7c517aaa0a78b2364e7109a94b7eed5316886509f421bec0c9b0735b93948d9",
+        "88891ea602b684f4718729e2cc4c777d5de612e38b2dfce1dbc833908f585665"
+      ],
+      "levels": {
+        "8192": {
+          "bound_pages": [
+            4358586,
+            4984846
+          ],
+          "witness_pages": [
+            4358586,
+            4984841,
+            4456962
+          ],
+          "targets": {
+            "1/10": {
+              "required_pages": 1268376,
+              "status": "guaranteed"
+            },
+            "1/5": {
+              "required_pages": 2536752,
+              "status": "guaranteed"
+            },
+            "3/10": {
+              "required_pages": 3805127,
+              "status": "guaranteed"
+            },
+            "2/5": {
+              "required_pages": 5073503,
+              "status": "impossible"
+            },
+            "1/2": {
+              "required_pages": 6341878,
+              "status": "impossible"
+            },
+            "3/5": {
+              "required_pages": 7610254,
+              "status": "impossible"
+            },
+            "7/10": {
+              "required_pages": 8878629,
+              "status": "impossible"
+            },
+            "4/5": {
+              "required_pages": 10147005,
+              "status": "impossible"
+            }
+          }
+        },
+        "16384": {
+          "bound_pages": [
+            4435244,
+            5057029
+          ],
+          "witness_pages": [
+            4435244,
+            5057029,
+            4757977
+          ],
+          "targets": {
+            "1/10": {
+              "required_pages": 1268376,
+              "status": "guaranteed"
+            },
+            "1/5": {
+              "required_pages": 2536752,
+              "status": "guaranteed"
+            },
+            "3/10": {
+              "required_pages": 3805127,
+              "status": "guaranteed"
+            },
+            "2/5": {
+              "required_pages": 5073503,
+              "status": "impossible"
+            },
+            "1/2": {
+              "required_pages": 6341878,
+              "status": "impossible"
+            },
+            "3/5": {
+              "required_pages": 7610254,
+              "status": "impossible"
+            },
+            "7/10": {
+              "required_pages": 8878629,
+              "status": "impossible"
+            },
+            "4/5": {
+              "required_pages": 10147005,
+              "status": "impossible"
+            }
+          }
+        }
+      },
+      "gain": {
+        "bound_pages": [
+          59823,
+          698443
+        ],
+        "witness_pages": [
+          76658,
+          72188,
+          301015
+        ],
+        "targets": {
+          "1/100": {
+            "required_pages": 126838,
+            "status": "both"
+          },
+          "1/50": {
+            "required_pages": 253676,
+            "status": "both"
+          },
+          "1/20": {
+            "required_pages": 634188,
+            "status": "open"
+          },
+          "1/10": {
+            "required_pages": 1268376,
+            "status": "impossible"
+          },
+          "3/20": {
+            "required_pages": 1902564,
+            "status": "impossible"
+          }
+        }
+      },
+      "gain_from_totals": {
+        "bound_pages": [
+          0,
+          698443
+        ],
+        "witness_pages": [
+          76658,
+          72188,
+          301015
+        ],
+        "targets": {
+          "1/100": {
+            "required_pages": 126838,
+            "status": "both"
+          },
+          "1/50": {
+            "required_pages": 253676,
+            "status": "both"
+          },
+          "1/20": {
+            "required_pages": 634188,
+            "status": "open"
+          },
+          "1/10": {
+            "required_pages": 1268376,
+            "status": "impossible"
+          },
+          "3/20": {
+            "required_pages": 1902564,
+            "status": "impossible"
+          }
+        }
+      },
+      "receipt_sha256": "f38c0f89b7b9616141024b2b5f0a019a361850c848126441d8ff76f5db396ddb",
+      "gap_receipt_sha256": "f5b721eb968a5a3666dc387b4ba947142459b82e5f21682b4d0d3420035f0ef8",
+      "gap_stats": {
+        "fresh": 169556,
+        "reuse_after_gap": 13483,
+        "known": 226058
+      },
+      "constructions": [
+        "split_early",
+        "share_31",
+        "reuse_after_gap"
+      ],
+      "new_gain_witnesses": [
+        "1/100",
+        "1/50"
+      ]
+    }
+  },
+  "counts": {
+    "qwen": {
+      "levels": {
+        "guaranteed": 14,
+        "impossible": 35,
+        "both": 15,
+        "open": 0
+      },
+      "gain": {
+        "guaranteed": 4,
+        "impossible": 2,
+        "both": 6,
+        "open": 8
+      },
+      "gain_from_totals": {
+        "guaranteed": 0,
+        "impossible": 2,
+        "both": 6,
+        "open": 12
+      }
+    },
+    "mooncake": {
+      "levels": {
+        "guaranteed": 6,
+        "impossible": 26,
+        "both": 0,
+        "open": 0
+      },
+      "gain": {
+        "guaranteed": 0,
+        "impossible": 5,
+        "both": 4,
+        "open": 1
+      },
+      "gain_from_totals": {
+        "guaranteed": 0,
+        "impossible": 5,
+        "both": 4,
+        "open": 1
+      }
+    },
+    "mooncake_reversed": {
+      "levels": {
+        "guaranteed": 6,
+        "impossible": 26,
+        "both": 0,
+        "open": 0
+      },
+      "gain": {
+        "guaranteed": 0,
+        "impossible": 5,
+        "both": 4,
+        "open": 1
+      },
+      "gain_from_totals": {
+        "guaranteed": 0,
+        "impossible": 5,
+        "both": 4,
+        "open": 1
+      }
+    }
+  }
+}
